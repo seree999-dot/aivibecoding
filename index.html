@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body>
   <!-- Ambient Background Orbs -->
@@ -762,11 +762,11 @@ themeToggle.addEventListener('click', () => {
         <div class="tutor-card reveal">
           <div class="tutor-topbar">
             <div class="tutor-model-group">
-              <span class="tutor-live-dot" aria-hidden="true"></span>
+              <span class="tutor-live-dot" id="tutorLiveDot" aria-hidden="true"></span>
               <label for="tutorModelSelect" data-i18n="tutor.modelLabel">โมเดล:</label>
               <select id="tutorModelSelect" class="tutor-select" aria-label="เลือกโมเดล Gemini">
-                <option value="gemini-3.8-flash">Gemini 3.8 Flash (Latest Free)</option>
-                <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (Ultra Fast)</option>
+                <option value="gemini-3.5-flash-lite" selected>Gemini 3.5 Flash-Lite (Fast Free)</option>
+                <option value="gemini-3.8-flash">Gemini 3.8 Flash (Deep Reasoning)</option>
               </select>
             </div>
             <div class="tutor-top-actions">
@@ -794,18 +794,18 @@ themeToggle.addEventListener('click', () => {
             </button>
           </form>
 
-          <!-- Optional Local API Key Override (Stored ONLY in this browser, never committed to GitHub) -->
-          <details class="tutor-config-details">
-            <summary data-i18n="tutor.configSummary">⚙️ ตั้งค่าการเชื่อมต่อ Google Gemini API (ปลอดภัย ไม่ฝัง Key ใน GitHub)</summary>
+          <!-- Direct Browser Gemini API Key Bar (Independent of Apps Script, saved only in localStorage) -->
+          <details class="tutor-config-details" id="tutorConfigDetails" open>
+            <summary data-i18n="tutor.configSummary">🔑 ตั้งค่า Google Gemini API Key (เรียกตรงจากเบราว์เซอร์ ไม่ใช้ Apps Script)</summary>
             <div class="tutor-config-body">
               <p data-i18n="tutor.configHint">
-                ระบบรองรับ 2 วิธี: (1) ตั้งค่า GEMINI_API_KEY ใน Google Apps Script Properties เพื่อให้ทุกคนใช้งานได้โดยไม่เปิดเผย Key หรือ (2) วาง API Key ด้านล่างเพื่อใช้งานตรงจากเบราว์เซอร์เครื่องนี้ (เก็บไว้เฉพาะใน localStorage)
+                วาง Google Gemini API Key ด้านล่างแล้วกดบันทึก เพื่อถาม-ตอบกับ Gemini โดยตรงทันที (Key จะถูกเก็บไว้เฉพาะในเบราว์เซอร์เครื่องนี้ ไม่ถูกส่งขึ้น GitHub)
               </p>
               <div class="endpoint-row">
                 <input
                   type="password"
                   id="tutorApiKeyInput"
-                  placeholder="วาง Google Gemini API Key (เก็บเฉพาะในเครื่องนี้)"
+                  placeholder="วาง Google Gemini API Key..."
                   aria-label="Google Gemini API Key"
                 />
                 <button type="button" class="btn btn-primary btn-sm" id="tutorSaveKeyBtn" data-i18n="tutor.saveKeyBtn">
@@ -1326,6 +1326,6 @@ themeToggle.addEventListener('click', () => {
     </div>
   </div>
 
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=10"></script>
 </body>
 </html>

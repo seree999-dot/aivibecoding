@@ -193,20 +193,20 @@ const TRANSLATIONS = {
     },
     tutor: {
       title: 'Tutor AI — ถาม-ตอบได้ทุกเรื่อง',
-      desc: 'ผู้ช่วยติวเตอร์อัจฉริยะขับเคลื่อนด้วย Google Gemini รุ่นฟรีล่าสุด (Gemini 3.8 Flash) ถามได้ทุกเนื้อหา ทั้งการเขียนโค้ด แนวคิด AI วิทยาศาสตร์ ภาษา หรือการบ้าน',
+      desc: 'ผู้ช่วยติวเตอร์อัจฉริยะขับเคลื่อนด้วย Google Gemini รุ่นฟรีล่าสุด (Gemini 3.5 Flash-Lite / 3.8 Flash) เรียกตรงจากเบราว์เซอร์ ถามได้ทุกเรื่อง',
       modelLabel: 'โมเดล:',
       clearBtn: '↺ เริ่มบทสนทนาใหม่',
       sendBtn: 'ถาม Tutor →',
       placeholder: 'พิมพ์คำถามเรื่องอะไรก็ได้ เช่น อธิบาย API คืออะไรแบบเข้าใจง่าย...',
-      welcome: 'สวัสดีครับ! ผมคือ AI Tutor (ขับเคลื่อนด้วย Google Gemini 3.8 Flash)\nคุณสามารถถามได้ทุกเรื่อง ไม่ว่าจะเป็นการเขียนโปรแกรม HTML/CSS/JS, เทคนิค AI Vibe Coding, คณิตศาสตร์, วิทยาศาสตร์, ภาษาอังกฤษ หรือสรุปบทเรียน ถามมาได้เลยครับ!',
+      welcome: 'สวัสดีครับ! ผมคือ AI Tutor (ขับเคลื่อนด้วย Google Gemini)\nคุณสามารถถามได้ทุกเรื่อง ไม่ว่าจะเป็นการเขียนโปรแกรม HTML/CSS/JS, เทคนิค AI Vibe Coding, คณิตศาสตร์, วิทยาศาสตร์, ภาษาอังกฤษ หรือสรุปบทเรียน ถามมาได้เลยครับ!',
       thinking: 'กำลังคิดคำตอบด้วย Google Gemini...',
-      configSummary: '⚙️ ตั้งค่าการเชื่อมต่อ Google Gemini API (ปลอดภัย ไม่ฝัง Key ใน GitHub)',
-      configHint: 'ระบบรองรับ 2 วิธี: (1) ตั้งค่า GEMINI_API_KEY ใน Google Apps Script Properties เพื่อให้ทุกคนใช้งานได้โดยไม่เปิดเผย Key หรือ (2) วาง API Key ด้านล่างเพื่อใช้งานตรงจากเบราว์เซอร์เครื่องนี้ (เก็บไว้เฉพาะใน localStorage)',
+      configSummary: '🔑 ตั้งค่า Google Gemini API Key (เรียกตรงจากเบราว์เซอร์ ไม่ใช้ Apps Script)',
+      configHint: 'วาง Google Gemini API Key ด้านล่างแล้วกดบันทึก เพื่อถาม-ตอบกับ Gemini โดยตรงทันที (Key จะถูกเก็บไว้เฉพาะในเบราว์เซอร์เครื่องนี้ ไม่ถูกส่งขึ้น GitHub)',
       saveKeyBtn: 'บันทึก Key',
       clearKeyBtn: 'ล้าง Key',
       keySaved: 'บันทึก Gemini API Key ไว้ในเบราว์เซอร์เครื่องนี้แล้ว ✓ พร้อมถาม Tutor ได้ทันที',
       keyCleared: 'ล้าง API Key จากเบราว์เซอร์แล้ว',
-      keyMissing: 'ยังไม่ได้ตั้งค่า GEMINI_API_KEY (กรุณาตั้งค่าใน Google Apps Script Properties หรือวาง Key ในกล่อง ⚙️ ตั้งค่าด้านล่าง)',
+      keyMissing: 'กรุณาวาง Google Gemini API Key ในกล่อง 🔑 ด้านล่างแล้วกด "บันทึก Key" ก่อนเริ่มถาม Tutor ครับ',
       errorPrefix: 'ไม่สามารถเชื่อมต่อ Gemini API ได้:',
       starters: [
         'อธิบาย HTML, CSS, JavaScript แบบเข้าใจง่าย',
@@ -526,20 +526,20 @@ Workflow:
     },
     tutor: {
       title: 'AI Tutor — Ask Anything',
-      desc: 'Your smart study tutor powered by Google’s latest free-tier Gemini model (Gemini 3.8 Flash). Ask anything: coding, AI concepts, science, languages, or homework help.',
+      desc: 'Your smart study tutor powered by Google’s latest free-tier Gemini models (Gemini 3.5 Flash-Lite / 3.8 Flash) directly from your browser. Ask anything!',
       modelLabel: 'Model:',
       clearBtn: '↺ New Chat',
       sendBtn: 'Ask Tutor →',
       placeholder: 'Ask anything, e.g. Explain REST APIs in simple terms...',
-      welcome: 'Hi! I am your AI Tutor powered by Google Gemini 3.8 Flash.\nAsk me anything—coding (HTML/CSS/JS), AI Vibe Coding, math, science, English, or study summaries!',
+      welcome: 'Hi! I am your AI Tutor powered by Google Gemini.\nAsk me anything—coding (HTML/CSS/JS), AI Vibe Coding, math, science, English, or study summaries!',
       thinking: 'Thinking with Google Gemini...',
-      configSummary: '⚙️ Google Gemini API Connection (Secure — Key never committed to GitHub)',
-      configHint: 'Two secure options: (1) Store GEMINI_API_KEY in Google Apps Script Properties so all students can use Tutor safely, or (2) Paste your API Key below for direct use on this browser only (localStorage).',
+      configSummary: '🔑 Google Gemini API Key (Direct Browser Mode — No Apps Script)',
+      configHint: 'Paste your Google Gemini API Key below and click Save to chat directly with Gemini (stored locally in your browser only, never uploaded to GitHub).',
       saveKeyBtn: 'Save Key',
       clearKeyBtn: 'Clear Key',
       keySaved: 'Gemini API Key saved locally in this browser ✓ Ready to chat!',
       keyCleared: 'Local API Key cleared.',
-      keyMissing: 'GEMINI_API_KEY is not configured yet (set it in Google Apps Script Properties or paste it in ⚙️ settings below).',
+      keyMissing: 'Please paste your Google Gemini API Key in the 🔑 box below and click "Save Key" first.',
       errorPrefix: 'Could not reach Gemini API:',
       starters: [
         'Explain HTML, CSS, and JavaScript simply',
@@ -3010,7 +3010,10 @@ function initAiTutor() {
   if (!form || !input) return;
 
   if (keyInput) {
-    keyInput.value = localStorage.getItem(TUTOR_KEY_STORAGE) || '';
+    const savedKey = localStorage.getItem(TUTOR_KEY_STORAGE) || '';
+    keyInput.value = savedKey;
+    const detailsEl = document.getElementById('tutorConfigDetails');
+    if (detailsEl && savedKey) detailsEl.open = false;
   }
 
   saveKeyBtn?.addEventListener('click', () => {
@@ -3022,6 +3025,8 @@ function initAiTutor() {
       configStatus.textContent = dict.keySaved;
       configStatus.className = 'form-status is-success';
     }
+    const detailsEl = document.getElementById('tutorConfigDetails');
+    if (detailsEl) detailsEl.open = false;
   });
 
   clearKeyBtn?.addEventListener('click', () => {
@@ -3123,58 +3128,44 @@ async function sendTutorQuestion(question) {
 
 async function callGeminiTutor(question, model) {
   const localKey = (localStorage.getItem(TUTOR_KEY_STORAGE) || '').trim();
-
-  // โหมด 1: หากผู้ใช้ตั้งค่า API Key ไว้ในเบราว์เซอร์เครื่องนี้ ให้เรียก Google Gemini API โดยตรง
-  if (localKey) {
-    const systemText = currentLang === 'en'
-      ? 'You are a friendly, knowledgeable AI Tutor on the AI Vibe Code course website. Answer questions on any topic clearly, accurately, and concisely with helpful examples.'
-      : 'คุณคือ AI Tutor ผู้ช่วยสอนที่เป็นมิตรและเชี่ยวชาญบนเว็บไซต์รายวิชา AI Vibe Code สามารถตอบคำถามได้ทุกเรื่องอย่างชัดเจน ถูกต้อง กระชับ เข้าใจง่าย และยกตัวอย่างประกอบเมื่อเหมาะสม';
-
-    const contents = [
-      ...tutorHistory.slice(-10).map((m) => ({
-        role: m.role === 'model' ? 'model' : 'user',
-        parts: [{ text: m.text }]
-      })),
-      { role: 'user', parts: [{ text: question }] }
-    ];
-
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(localKey)}`;
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        system_instruction: { parts: [{ text: systemText }] },
-        contents
-      })
-    });
-    const data = await res.json();
-    if (!res.ok || !data?.candidates?.length) {
-      throw new Error(data?.error?.message || `HTTP ${res.status}`);
-    }
-    return data.candidates[0].content.parts.map((p) => p.text || '').join('');
+  if (!localKey) {
+    const detailsEl = document.getElementById('tutorConfigDetails');
+    if (detailsEl) detailsEl.open = true;
+    throw new Error('GEMINI_API_KEY_NOT_SET');
   }
 
-  // โหมด 2 (แนะนำสำหรับห้องเรียน): เรียกผ่าน Google Apps Script Proxy (API Key เก็บอย่างปลอดภัยฝั่ง Server)
-  const endpoint = getAppsScriptUrl();
-  if (!endpoint) throw new Error('GEMINI_API_KEY_NOT_SET');
+  const systemText = currentLang === 'en'
+    ? 'You are a friendly, knowledgeable AI Tutor on the AI Vibe Code course website. Answer questions on any topic clearly, accurately, and concisely with helpful examples.'
+    : 'คุณคือ AI Tutor ผู้ช่วยสอนที่เป็นมิตรและเชี่ยวชาญบนเว็บไซต์รายวิชา AI Vibe Code สามารถตอบคำถามได้ทุกเรื่องอย่างชัดเจน ถูกต้อง กระชับ เข้าใจง่าย และยกตัวอย่างประกอบเมื่อเหมาะสม';
 
-  const res = await fetch(endpoint, {
+  const contents = [
+    ...tutorHistory.slice(-10).map((m) => ({
+      role: m.role === 'model' ? 'model' : 'user',
+      parts: [{ text: m.text }]
+    })),
+    { role: 'user', parts: [{ text: question }] }
+  ];
+
+  const payload = {
+    system_instruction: { parts: [{ text: systemText }] },
+    contents
+  };
+  if (model === 'gemini-3.8-flash') {
+    payload.generationConfig = { thinkingConfig: { thinkingLevel: 'low' } };
+  }
+
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(localKey)}`;
+  const res = await fetch(url, {
     method: 'POST',
-    redirect: 'follow',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify({
-      type: 'tutor',
-      model,
-      question,
-      history: tutorHistory.slice(-10),
-      language: currentLang
-    })
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
   });
+
   const data = await res.json();
-  if (!res.ok || !data || data.ok !== true) {
-    throw new Error(data?.error || `HTTP ${res.status}`);
+  if (!res.ok || !data?.candidates?.length) {
+    throw new Error(data?.error?.message || `HTTP ${res.status}`);
   }
-  return data.answer;
+  return data.candidates[0].content.parts.map((p) => p.text || '').join('');
 }
 
 function appendTutorBubble(role, text, isThinking = false) {
