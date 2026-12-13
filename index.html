@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
   <!-- Ambient Background Orbs -->
@@ -34,6 +34,7 @@
         <a href="#projects" class="nav-link" data-i18n="nav.projects">ผลงาน</a>
         <a href="#assessment" class="nav-link" data-i18n="nav.assessment">การประเมินผล</a>
         <a href="#quiz" class="nav-link" data-i18n="nav.quiz">แบบทดสอบ</a>
+        <a href="#tutor" class="nav-link" data-i18n="nav.tutor">Tutor</a>
         <a href="#register" class="nav-link" data-i18n="nav.register">ลงทะเบียน</a>
         <a href="#faq" class="nav-link" data-i18n="nav.faq">FAQ</a>
       </nav>
@@ -747,8 +748,82 @@ themeToggle.addEventListener('click', () => {
       </div>
     </section>
 
+    <!-- AI Tutor Section (Google Gemini 3.8 Flash — Ask Anything) -->
+    <section class="section section-alt" id="tutor">
+      <div class="container container-narrow">
+        <div class="section-header reveal">
+          <span class="section-tag">AI TUTOR • GOOGLE GEMINI</span>
+          <h2 class="section-title" data-i18n="tutor.title">Tutor AI — ถาม-ตอบได้ทุกเรื่อง</h2>
+          <p class="section-desc" data-i18n="tutor.desc">
+            ผู้ช่วยติวเตอร์อัจฉริยะขับเคลื่อนด้วย Google Gemini รุ่นฟรีล่าสุด (Gemini 3.8 Flash) ถามได้ทุกเนื้อหา ทั้งการเขียนโค้ด แนวคิด AI วิทยาศาสตร์ ภาษา หรือการบ้าน
+          </p>
+        </div>
+
+        <div class="tutor-card reveal">
+          <div class="tutor-topbar">
+            <div class="tutor-model-group">
+              <span class="tutor-live-dot" aria-hidden="true"></span>
+              <label for="tutorModelSelect" data-i18n="tutor.modelLabel">โมเดล:</label>
+              <select id="tutorModelSelect" class="tutor-select" aria-label="เลือกโมเดล Gemini">
+                <option value="gemini-3.8-flash">Gemini 3.8 Flash (Latest Free)</option>
+                <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (Ultra Fast)</option>
+              </select>
+            </div>
+            <div class="tutor-top-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="tutorClearBtn" data-i18n="tutor.clearBtn">
+                ↺ เริ่มบทสนทนาใหม่
+              </button>
+            </div>
+          </div>
+
+          <div class="tutor-messages" id="tutorMessages" role="log" aria-live="polite"></div>
+
+          <div class="tutor-starters" id="tutorStarters"></div>
+
+          <form class="tutor-form" id="tutorForm" autocomplete="off">
+            <input
+              type="text"
+              id="tutorInput"
+              class="tutor-input"
+              placeholder="พิมพ์คำถามเรื่องอะไรก็ได้ เช่น อธิบาย API คืออะไรแบบเข้าใจง่าย..."
+              aria-label="พิมพ์คำถามถึง AI Tutor"
+              required
+            />
+            <button type="submit" class="btn btn-primary btn-sm" id="tutorSendBtn" data-i18n="tutor.sendBtn">
+              ถาม Tutor →
+            </button>
+          </form>
+
+          <!-- Optional Local API Key Override (Stored ONLY in this browser, never committed to GitHub) -->
+          <details class="tutor-config-details">
+            <summary data-i18n="tutor.configSummary">⚙️ ตั้งค่าการเชื่อมต่อ Google Gemini API (ปลอดภัย ไม่ฝัง Key ใน GitHub)</summary>
+            <div class="tutor-config-body">
+              <p data-i18n="tutor.configHint">
+                ระบบรองรับ 2 วิธี: (1) ตั้งค่า GEMINI_API_KEY ใน Google Apps Script Properties เพื่อให้ทุกคนใช้งานได้โดยไม่เปิดเผย Key หรือ (2) วาง API Key ด้านล่างเพื่อใช้งานตรงจากเบราว์เซอร์เครื่องนี้ (เก็บไว้เฉพาะใน localStorage)
+              </p>
+              <div class="endpoint-row">
+                <input
+                  type="password"
+                  id="tutorApiKeyInput"
+                  placeholder="วาง Google Gemini API Key (เก็บเฉพาะในเครื่องนี้)"
+                  aria-label="Google Gemini API Key"
+                />
+                <button type="button" class="btn btn-primary btn-sm" id="tutorSaveKeyBtn" data-i18n="tutor.saveKeyBtn">
+                  บันทึก Key
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="tutorClearKeyBtn" data-i18n="tutor.clearKeyBtn">
+                  ล้าง Key
+                </button>
+              </div>
+              <div class="form-status" id="tutorConfigStatus" role="status" aria-live="polite"></div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <!-- Student Data Collection Section (Google Sheets Integration) -->
-    <section class="section section-alt" id="register">
+    <section class="section" id="register">
       <div class="container">
         <div class="section-header reveal">
           <span class="section-tag">STUDENT REGISTRATION</span>
@@ -887,7 +962,7 @@ themeToggle.addEventListener('click', () => {
     </section>
 
     <!-- FAQ Section -->
-    <section class="section" id="faq">
+    <section class="section section-alt" id="faq">
       <div class="container container-narrow">
         <div class="section-header reveal">
           <span class="section-tag">FAQ</span>
@@ -1251,6 +1326,6 @@ themeToggle.addEventListener('click', () => {
     </div>
   </div>
 
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>

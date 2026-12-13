@@ -18,6 +18,7 @@ const TRANSLATIONS = {
       projects: 'ผลงาน',
       assessment: 'การประเมินผล',
       quiz: 'แบบทดสอบ',
+      tutor: 'Tutor',
       register: 'ลงทะเบียน',
       faq: 'FAQ',
       cta: 'ดูแผนการสอน'
@@ -190,6 +191,30 @@ const TRANSLATIONS = {
       savedLocalOnly: 'บันทึกคะแนนไว้ในเครื่องเรียบร้อยแล้ว ✓',
       anonymous: 'ผู้เรียนทั่วไป'
     },
+    tutor: {
+      title: 'Tutor AI — ถาม-ตอบได้ทุกเรื่อง',
+      desc: 'ผู้ช่วยติวเตอร์อัจฉริยะขับเคลื่อนด้วย Google Gemini รุ่นฟรีล่าสุด (Gemini 3.8 Flash) ถามได้ทุกเนื้อหา ทั้งการเขียนโค้ด แนวคิด AI วิทยาศาสตร์ ภาษา หรือการบ้าน',
+      modelLabel: 'โมเดล:',
+      clearBtn: '↺ เริ่มบทสนทนาใหม่',
+      sendBtn: 'ถาม Tutor →',
+      placeholder: 'พิมพ์คำถามเรื่องอะไรก็ได้ เช่น อธิบาย API คืออะไรแบบเข้าใจง่าย...',
+      welcome: 'สวัสดีครับ! ผมคือ AI Tutor (ขับเคลื่อนด้วย Google Gemini 3.8 Flash)\nคุณสามารถถามได้ทุกเรื่อง ไม่ว่าจะเป็นการเขียนโปรแกรม HTML/CSS/JS, เทคนิค AI Vibe Coding, คณิตศาสตร์, วิทยาศาสตร์, ภาษาอังกฤษ หรือสรุปบทเรียน ถามมาได้เลยครับ!',
+      thinking: 'กำลังคิดคำตอบด้วย Google Gemini...',
+      configSummary: '⚙️ ตั้งค่าการเชื่อมต่อ Google Gemini API (ปลอดภัย ไม่ฝัง Key ใน GitHub)',
+      configHint: 'ระบบรองรับ 2 วิธี: (1) ตั้งค่า GEMINI_API_KEY ใน Google Apps Script Properties เพื่อให้ทุกคนใช้งานได้โดยไม่เปิดเผย Key หรือ (2) วาง API Key ด้านล่างเพื่อใช้งานตรงจากเบราว์เซอร์เครื่องนี้ (เก็บไว้เฉพาะใน localStorage)',
+      saveKeyBtn: 'บันทึก Key',
+      clearKeyBtn: 'ล้าง Key',
+      keySaved: 'บันทึก Gemini API Key ไว้ในเบราว์เซอร์เครื่องนี้แล้ว ✓ พร้อมถาม Tutor ได้ทันที',
+      keyCleared: 'ล้าง API Key จากเบราว์เซอร์แล้ว',
+      keyMissing: 'ยังไม่ได้ตั้งค่า GEMINI_API_KEY (กรุณาตั้งค่าใน Google Apps Script Properties หรือวาง Key ในกล่อง ⚙️ ตั้งค่าด้านล่าง)',
+      errorPrefix: 'ไม่สามารถเชื่อมต่อ Gemini API ได้:',
+      starters: [
+        'อธิบาย HTML, CSS, JavaScript แบบเข้าใจง่าย',
+        'ขอตัวอย่าง Prompt สร้างเว็บขายของสวยๆ',
+        'วิธีแก้ Error ใน JavaScript สำหรับมือใหม่',
+        'สรุปความแตกต่างระหว่าง AI กับ Machine Learning'
+      ]
+    },
     register: {
       title: 'ลงทะเบียนและเก็บข้อมูลนักศึกษา',
       desc: 'กรอกข้อมูลนักศึกษาเพื่อจัดเก็บลง Google Sheet ของรายวิชาโดยอัตโนมัติ รองรับการสำรองข้อมูลออฟไลน์และส่งออกเป็นไฟล์ CSV',
@@ -326,6 +351,7 @@ const TRANSLATIONS = {
       projects: 'Projects',
       assessment: 'Assessment',
       quiz: 'Quiz',
+      tutor: 'Tutor',
       register: 'Register',
       faq: 'FAQ',
       cta: 'View Syllabus'
@@ -497,6 +523,30 @@ Workflow:
       savedToSheet: 'Score saved locally and sent to Google Sheet (QuizScores tab) ✓',
       savedLocalOnly: 'Score saved locally on this device ✓',
       anonymous: 'Guest Learner'
+    },
+    tutor: {
+      title: 'AI Tutor — Ask Anything',
+      desc: 'Your smart study tutor powered by Google’s latest free-tier Gemini model (Gemini 3.8 Flash). Ask anything: coding, AI concepts, science, languages, or homework help.',
+      modelLabel: 'Model:',
+      clearBtn: '↺ New Chat',
+      sendBtn: 'Ask Tutor →',
+      placeholder: 'Ask anything, e.g. Explain REST APIs in simple terms...',
+      welcome: 'Hi! I am your AI Tutor powered by Google Gemini 3.8 Flash.\nAsk me anything—coding (HTML/CSS/JS), AI Vibe Coding, math, science, English, or study summaries!',
+      thinking: 'Thinking with Google Gemini...',
+      configSummary: '⚙️ Google Gemini API Connection (Secure — Key never committed to GitHub)',
+      configHint: 'Two secure options: (1) Store GEMINI_API_KEY in Google Apps Script Properties so all students can use Tutor safely, or (2) Paste your API Key below for direct use on this browser only (localStorage).',
+      saveKeyBtn: 'Save Key',
+      clearKeyBtn: 'Clear Key',
+      keySaved: 'Gemini API Key saved locally in this browser ✓ Ready to chat!',
+      keyCleared: 'Local API Key cleared.',
+      keyMissing: 'GEMINI_API_KEY is not configured yet (set it in Google Apps Script Properties or paste it in ⚙️ settings below).',
+      errorPrefix: 'Could not reach Gemini API:',
+      starters: [
+        'Explain HTML, CSS, and JavaScript simply',
+        'Give me a structured prompt to build a web app',
+        'How do beginners debug JavaScript errors?',
+        'Difference between AI and Machine Learning'
+      ]
     },
     register: {
       title: 'Student Registration & Data Collection',
@@ -693,6 +743,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initStudentRegistration();
   initAdminReport();
   initCourseQuiz();
+  initAiTutor();
   initActivityLogger();
 
   applyFontSize(currentFontSize);
@@ -844,6 +895,7 @@ function applyLanguage(lang) {
   updateSheetStatusUI();
   syncAdminLanguage();
   syncQuizLanguage();
+  syncTutorLanguage();
 }
 
 /* 3. Mobile Navigation Drawer */
@@ -2938,4 +2990,215 @@ function downloadTextFile(content, filename, mimeType) {
   a.download = filename;
   a.click();
   URL.revokeObjectURL(url);
+}
+
+/* ==========================================================================
+   15. AI Tutor Studio (Google Gemini 3.8 Flash — Ask Anything)
+   ========================================================================== */
+const TUTOR_KEY_STORAGE = 'ai-vibe-gemini-api-key';
+const tutorHistory = [];
+
+function initAiTutor() {
+  const form = document.getElementById('tutorForm');
+  const input = document.getElementById('tutorInput');
+  const clearBtn = document.getElementById('tutorClearBtn');
+  const keyInput = document.getElementById('tutorApiKeyInput');
+  const saveKeyBtn = document.getElementById('tutorSaveKeyBtn');
+  const clearKeyBtn = document.getElementById('tutorClearKeyBtn');
+  const configStatus = document.getElementById('tutorConfigStatus');
+
+  if (!form || !input) return;
+
+  if (keyInput) {
+    keyInput.value = localStorage.getItem(TUTOR_KEY_STORAGE) || '';
+  }
+
+  saveKeyBtn?.addEventListener('click', () => {
+    const dict = (TRANSLATIONS[currentLang] || TRANSLATIONS.th).tutor;
+    const key = (keyInput?.value || '').trim();
+    if (!key) return;
+    localStorage.setItem(TUTOR_KEY_STORAGE, key);
+    if (configStatus) {
+      configStatus.textContent = dict.keySaved;
+      configStatus.className = 'form-status is-success';
+    }
+  });
+
+  clearKeyBtn?.addEventListener('click', () => {
+    const dict = (TRANSLATIONS[currentLang] || TRANSLATIONS.th).tutor;
+    localStorage.removeItem(TUTOR_KEY_STORAGE);
+    if (keyInput) keyInput.value = '';
+    if (configStatus) {
+      configStatus.textContent = dict.keyCleared;
+      configStatus.className = 'form-status';
+    }
+  });
+
+  clearBtn?.addEventListener('click', () => {
+    tutorHistory.length = 0;
+    resetTutorMessages();
+    logActivity('tutor_clear', 'tutor', 'reset tutor conversation');
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const question = input.value.trim();
+    if (!question) return;
+    input.value = '';
+    await sendTutorQuestion(question);
+  });
+
+  resetTutorMessages();
+  renderTutorStarters();
+}
+
+function resetTutorMessages() {
+  const box = document.getElementById('tutorMessages');
+  if (!box) return;
+  const dict = (TRANSLATIONS[currentLang] || TRANSLATIONS.th).tutor;
+  box.innerHTML = '';
+  const el = document.createElement('div');
+  el.className = 'tutor-msg bot';
+  el.dataset.welcome = 'true';
+  el.innerHTML = formatTutorText(dict.welcome);
+  box.appendChild(el);
+}
+
+function renderTutorStarters() {
+  const container = document.getElementById('tutorStarters');
+  if (!container) return;
+  const dict = (TRANSLATIONS[currentLang] || TRANSLATIONS.th).tutor;
+  container.innerHTML = '';
+  dict.starters.forEach((promptText) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'chat-chip';
+    btn.textContent = promptText;
+    btn.addEventListener('click', () => sendTutorQuestion(promptText));
+    container.appendChild(btn);
+  });
+}
+
+function syncTutorLanguage() {
+  const dict = (TRANSLATIONS[currentLang] || TRANSLATIONS.th).tutor;
+  const input = document.getElementById('tutorInput');
+  const box = document.getElementById('tutorMessages');
+  if (input) input.placeholder = dict.placeholder;
+  renderTutorStarters();
+  if (box && box.children.length === 1 && box.firstElementChild?.dataset.welcome === 'true') {
+    box.firstElementChild.innerHTML = formatTutorText(dict.welcome);
+  }
+}
+
+async function sendTutorQuestion(question) {
+  const dict = (TRANSLATIONS[currentLang] || TRANSLATIONS.th).tutor;
+  const box = document.getElementById('tutorMessages');
+  const sendBtn = document.getElementById('tutorSendBtn');
+  const model = document.getElementById('tutorModelSelect')?.value || 'gemini-3.8-flash';
+  if (!box) return;
+
+  appendTutorBubble('user', question);
+  const thinkingEl = appendTutorBubble('bot', dict.thinking, true);
+  if (sendBtn) sendBtn.disabled = true;
+
+  logActivity('tutor_ask', model, question);
+
+  try {
+    const answer = await callGeminiTutor(question, model);
+    thinkingEl.classList.remove('is-thinking');
+    thinkingEl.innerHTML = formatTutorText(answer);
+    tutorHistory.push({ role: 'user', text: question });
+    tutorHistory.push({ role: 'model', text: answer });
+  } catch (err) {
+    thinkingEl.classList.remove('is-thinking');
+    const msg = err && err.message === 'GEMINI_API_KEY_NOT_SET'
+      ? dict.keyMissing
+      : `${dict.errorPrefix} ${err?.message || 'Unknown error'}`;
+    thinkingEl.textContent = msg;
+  } finally {
+    if (sendBtn) sendBtn.disabled = false;
+    box.scrollTop = box.scrollHeight;
+  }
+}
+
+async function callGeminiTutor(question, model) {
+  const localKey = (localStorage.getItem(TUTOR_KEY_STORAGE) || '').trim();
+
+  // โหมด 1: หากผู้ใช้ตั้งค่า API Key ไว้ในเบราว์เซอร์เครื่องนี้ ให้เรียก Google Gemini API โดยตรง
+  if (localKey) {
+    const systemText = currentLang === 'en'
+      ? 'You are a friendly, knowledgeable AI Tutor on the AI Vibe Code course website. Answer questions on any topic clearly, accurately, and concisely with helpful examples.'
+      : 'คุณคือ AI Tutor ผู้ช่วยสอนที่เป็นมิตรและเชี่ยวชาญบนเว็บไซต์รายวิชา AI Vibe Code สามารถตอบคำถามได้ทุกเรื่องอย่างชัดเจน ถูกต้อง กระชับ เข้าใจง่าย และยกตัวอย่างประกอบเมื่อเหมาะสม';
+
+    const contents = [
+      ...tutorHistory.slice(-10).map((m) => ({
+        role: m.role === 'model' ? 'model' : 'user',
+        parts: [{ text: m.text }]
+      })),
+      { role: 'user', parts: [{ text: question }] }
+    ];
+
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(localKey)}`;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        system_instruction: { parts: [{ text: systemText }] },
+        contents
+      })
+    });
+    const data = await res.json();
+    if (!res.ok || !data?.candidates?.length) {
+      throw new Error(data?.error?.message || `HTTP ${res.status}`);
+    }
+    return data.candidates[0].content.parts.map((p) => p.text || '').join('');
+  }
+
+  // โหมด 2 (แนะนำสำหรับห้องเรียน): เรียกผ่าน Google Apps Script Proxy (API Key เก็บอย่างปลอดภัยฝั่ง Server)
+  const endpoint = getAppsScriptUrl();
+  if (!endpoint) throw new Error('GEMINI_API_KEY_NOT_SET');
+
+  const res = await fetch(endpoint, {
+    method: 'POST',
+    redirect: 'follow',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({
+      type: 'tutor',
+      model,
+      question,
+      history: tutorHistory.slice(-10),
+      language: currentLang
+    })
+  });
+  const data = await res.json();
+  if (!res.ok || !data || data.ok !== true) {
+    throw new Error(data?.error || `HTTP ${res.status}`);
+  }
+  return data.answer;
+}
+
+function appendTutorBubble(role, text, isThinking = false) {
+  const box = document.getElementById('tutorMessages');
+  const el = document.createElement('div');
+  el.className = `tutor-msg ${role}${isThinking ? ' is-thinking' : ''}`;
+  if (role === 'user' || isThinking) {
+    el.textContent = text;
+  } else {
+    el.innerHTML = formatTutorText(text);
+  }
+  box.appendChild(el);
+  box.scrollTop = box.scrollHeight;
+  return el;
+}
+
+function formatTutorText(raw) {
+  const esc = String(raw || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+  return esc
+    .replace(/```[\w-]*\n?([\s\S]*?)```/g, '<pre><code>$1</code></pre>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\n/g, '<br />');
 }

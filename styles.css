@@ -1553,6 +1553,176 @@ button {
   margin-top: 6px;
 }
 
+/* ==========================================================================
+   AI Tutor Studio (Google Gemini 3.8 Flash)
+   ========================================================================== */
+.tutor-card {
+  background: var(--surface-solid);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.tutor-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 20px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 18%, var(--bg-alt)), var(--bg-alt));
+  border-bottom: 1px solid var(--border);
+}
+
+.tutor-model-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+  color: var(--text-soft);
+}
+
+.tutor-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 8px var(--success);
+}
+
+.tutor-select {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-solid);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.tutor-messages {
+  min-height: 280px;
+  max-height: 460px;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tutor-msg {
+  max-width: 88%;
+  padding: 12px 16px;
+  border-radius: 16px;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  word-wrap: break-word;
+}
+
+.tutor-msg.bot {
+  align-self: flex-start;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-bottom-left-radius: 4px;
+}
+
+.tutor-msg.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, var(--primary), var(--accent-2));
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.tutor-msg.is-thinking {
+  opacity: 0.78;
+  font-style: italic;
+}
+
+.tutor-msg pre {
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--code-bg);
+  color: #e2e8f0;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+
+.tutor-msg code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--primary) 16%, transparent);
+}
+
+.tutor-msg pre code {
+  padding: 0;
+  background: transparent;
+}
+
+.tutor-starters {
+  display: flex;
+  gap: 8px;
+  padding: 10px 18px;
+  overflow-x: auto;
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg-alt) 55%, transparent);
+}
+
+.tutor-form {
+  display: flex;
+  gap: 10px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-solid);
+}
+
+.tutor-input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-alt);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.tutor-input:focus {
+  border-color: var(--primary);
+}
+
+.tutor-config-details {
+  padding: 12px 18px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-alt);
+  font-size: 0.84rem;
+}
+
+.tutor-config-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.tutor-config-body {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--text-muted);
+}
+
 /* Student Registration & Google Sheets Panel */
 .register-grid {
   display: grid;

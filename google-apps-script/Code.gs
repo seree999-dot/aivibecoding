@@ -18,6 +18,8 @@ const SHEET_NAME = 'Students';
 const QUIZ_SHEET_NAME = 'QuizScores';
 const CHAT_SHEET_NAME = 'ChatLogs';
 const ACTIVITY_SHEET_NAME = 'ActivityLogs';
+const TUTOR_SHEET_NAME = 'TutorLogs';
+const DEFAULT_GEMINI_MODEL = 'gemini-3.8-flash';
 
 const HEADERS = [
   'Timestamp',
@@ -60,6 +62,14 @@ const ACTIVITY_HEADERS = [
   'UI Language',
   'Theme',
   'Font Size'
+];
+
+const TUTOR_HEADERS = [
+  'Timestamp',
+  'Model',
+  'Question',
+  'Answer',
+  'UI Language'
 ];
 
 /**
@@ -157,14 +167,106 @@ function getOrCreateActivitySheet() {
   return sheet;
 }
 
+function getOrCreateTutorSheet() {
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  let sheet = ss.getSheetByName(TUTOR_SHEET_NAME);
+
+  if (!sheet) {
+    sheet = ss.insertSheet(TUTOR_SHEET_NAME);
+  }
+
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(TUTOR_HEADERS);
+    const headerRange = sheet.getRange(1, 1, 1, TUTOR_HEADERS.length);
+    headerRange
+      .setFontWeight('bold')
+      .setBackground('#4338ca')
+      .setFontColor('#ffffff')
+      .setHorizontalAlignment('center');
+    sheet.setFrozenRows(1);
+    sheet.autoResizeColumns(1, TUTOR_HEADERS.length);
+  }
+
+  return sheet;
+}
+
 /**
- * รับข้อมูลนักศึกษา คะแนนแบบทดสอบ ประวัติแชทบอท หรือ Activity Logfile ผ่าน HTTP POST
+ * เรียก Gemini API ฝั่ง Server โดยอ่าน API Key จาก Script Properties (GEMINI_API_KEY)
+ * เพื่อความปลอดภัย ไม่เปิดเผย API Key ในโค้ดหน้าเว็บหรือ GitHub
+ */
+function handleTutorRequest(data, timestamp) {
+  const apiKey = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
+  if (!apiKey) {
+    return ContentService
+      .createTextOutput(JSON.stringify({
+        ok: false,
+        error: 'GEMINI_API_KEY_NOT_SET'
+      }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+
+  const allowedModels = ['gemini-3.8-flash', 'gemini-3.5-flash-lite'];
+  const model = allowedModels.indexOf(data.model) >= 0 ? data.model : DEFAULT_GEMINI_MODEL;
+  const lang = String(data.language || 'th');
+  const systemText = lang === 'en'
+    ? 'You are a friendly, knowledgeable AI Tutor on the AI Vibe Code course website. You can answer questions on any topic clearly, accurately, and concisely with examples when helpful.'
+    : 'คุณคือ AI Tutor ผู้ช่วยสอนที่เป็นมิตรและเชี่ยวชาญบนเว็บไซต์รายวิชา AI Vibe Code สามารถตอบคำถามได้ทุกเรื่องอย่างชัดเจน ถูกต้อง กระชับ เข้าใจง่าย และยกตัวอย่างประกอบเมื่อเหมาะสม';
+
+  const history = Array.isArray(data.history) ? data.history.slice(-10) : [];
+  const contents = history.map(function (m) {
+    return {
+      role: m.role === 'model' ? 'model' : 'user',
+      parts: [{ text: String(m.text || '') }]
+    };
+  });
+  contents.push({ role: 'user', parts: [{ text: String(data.question || '') }] });
+
+  const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent?key=' + encodeURIComponent(apiKey);
+  const res = UrlFetchApp.fetch(url, {
+    method: 'post',
+    contentType: 'application/json',
+    muteHttpExceptions: true,
+    payload: JSON.stringify({
+      system_instruction: { parts: [{ text: systemText }] },
+      contents: contents
+    })
+  });
+
+  const code = res.getResponseCode();
+  const body = JSON.parse(res.getContentText() || '{}');
+  if (code !== 200 || !body.candidates || !body.candidates.length) {
+    const errMsg = (body.error && body.error.message) ? body.error.message : ('HTTP ' + code);
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: false, error: errMsg }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+
+  const answer = body.candidates[0].content.parts.map(function (p) { return p.text || ''; }).join('');
+
+  try {
+    const tutorSheet = getOrCreateTutorSheet();
+    tutorSheet.appendRow([timestamp, model, String(data.question || '').trim(), answer.trim(), lang]);
+  } catch (e) {
+    // ไม่ให้การบันทึก Log ขัดขวางการตอบคำถาม
+  }
+
+  return ContentService
+    .createTextOutput(JSON.stringify({ ok: true, model: model, answer: answer }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+/**
+ * รับข้อมูลนักศึกษา คะแนนแบบทดสอบ ประวัติแชทบอท Activity Logfile หรือคำถาม AI Tutor ผ่าน HTTP POST
  */
 function doPost(e) {
   try {
     const raw = e && e.postData && e.postData.contents ? e.postData.contents : '{}';
     const data = JSON.parse(raw);
     const timestamp = Utilities.formatDate(new Date(), 'Asia/Bangkok', 'yyyy-MM-dd HH:mm:ss');
+
+    if (data.type === 'tutor') {
+      return handleTutorRequest(data, timestamp);
+    }
 
     if (data.type === 'activity_batch' && Array.isArray(data.logs) && data.logs.length > 0) {
       const actSheet = getOrCreateActivitySheet();
