@@ -1305,15 +1305,86 @@ function initStudentRegistration() {
   });
 
   updateSheetStatusUI();
+  // ซิงก์รายการค้างส่งอัตโนมัติทันทีเมื่อเปิดหน้าเว็บและเชื่อมต่อ Apps Script แล้ว
+  autoSyncPendingOnLoad();
+}
+
+async function autoSyncPendingOnLoad() {
+  const endpoint = getAppsScriptUrl();
+  if (!endpoint) return;
+
+  const list = loadLocalStudents();
+  const hasPending = list.some((item) => !item.synced);
+  if (hasPending) {
+    let syncedAny = false;
+    for (const item of list) {
+      if (!item.synced) {
+        try {
+          await sendRecordToGoogleSheet(endpoint, item);
+          item.synced = true;
+          syncedAny = true;
+        } catch {
+          // keep pending
+        }
+      }
+    }
+    if (syncedAny) {
+      saveLocalStudents(list);
+      updateSheetStatusUI();
+      const dict = (TRANSLATIONS[currentLang] || TRANSLATIONS.th).register;
+      setFormStatus(dict.msgSyncDone, 'is-success');
+    }
+  }
+
+  // ดึงจำนวนข้อมูลล่าสุดจาก Google Sheet จริงมาแสดง
+  try {
+    const res = await fetch(endpoint, { method: 'GET', redirect: 'follow' });
+    if (res.ok) {
+      const data = await res.json();
+      if (data && data.ok && typeof data.totalStudents === 'number') {
+        const countEl = document.getElementById('localRecordCount');
+        if (countEl) {
+          const localCount = loadLocalStudents().length;
+          countEl.textContent = `${data.totalStudents} (Sheet) / ${localCount} (Local)`;
+        }
+      }
+    }
+  } catch {
+    // ignore if offline
+  }
 }
 
 async function sendRecordToGoogleSheet(endpoint, record) {
-  await fetch(endpoint, {
-    method: 'POST',
-    mode: 'no-cors',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify(record)
-  });
+  const payload = JSON.stringify(record);
+  try {
+    // ใช้ text/plain เพื่อหลีกเลี่ยง CORS preflight และอ่านผลลัพธ์ JSON จาก Apps Script ได้จริง
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: payload
+    });
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
+    }
+    const data = await res.json();
+    if (!data || data.ok !== true) {
+      throw new Error(data?.error || 'Apps Script returned error');
+    }
+    return data;
+  } catch (err) {
+    // Fallback กรณีเปิดจาก file:// หรือเบราว์เซอร์บล็อกการอ่าน CORS response
+    if (err instanceof TypeError) {
+      await fetch(endpoint, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: payload
+      });
+      return { ok: true, fallback: true };
+    }
+    throw err;
+  }
 }
 
 function setFormStatus(message, className) {
