@@ -1175,11 +1175,227 @@ button {
   font-weight: 500;
 }
 
-/* Footer */
+/* Footer & QR Code Card */
 .footer {
   border-top: 1px solid var(--border);
-  padding: 32px 0;
+  padding: 44px 0 32px;
   background: var(--bg-alt);
+}
+
+.footer-qr-card {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+  margin-bottom: 28px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow);
+}
+
+.qr-box {
+  background: #ffffff;
+  padding: 10px;
+  border-radius: 14px;
+  flex-shrink: 0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.qr-box img {
+  display: block;
+  width: 132px;
+  height: 132px;
+}
+
+.qr-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.qr-info h3 {
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+}
+
+.qr-info p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.qr-url-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.qr-url-row code {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  word-break: break-all;
+}
+
+/* Student Registration & Google Sheets Panel */
+.register-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea,
+.endpoint-row input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-alt);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus,
+.endpoint-row input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent);
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.form-status {
+  font-size: 0.88rem;
+  min-height: 1.4em;
+  color: var(--text-muted);
+}
+
+.form-status.is-success { color: var(--success); }
+.form-status.is-warn { color: #fbbf24; }
+.form-status.is-error { color: #f87171; }
+
+.sheet-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sheet-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.sheet-meta-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  font-size: 0.86rem;
+}
+
+.sheet-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sheet-id-code {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--accent);
+  word-break: break-all;
+}
+
+.conn-badge {
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.16);
+  color: #fbbf24;
+}
+
+.conn-badge.is-connected {
+  background: rgba(52, 211, 153, 0.16);
+  color: var(--success);
+}
+
+.sheet-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sheet-setup-details {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  font-size: 0.85rem;
+}
+
+.sheet-setup-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.sheet-setup-body {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--text-muted);
+}
+
+.endpoint-row {
+  display: flex;
+  gap: 8px;
 }
 
 .footer-inner {
@@ -1274,10 +1490,21 @@ button {
   }
 
   .split-panel,
+  .register-grid,
+  .form-row,
   .cols-4,
   .cols-3,
   .tips-grid {
     grid-template-columns: 1fr;
+  }
+
+  .footer-qr-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .qr-url-row {
+    justify-content: center;
   }
 
   .info-row {

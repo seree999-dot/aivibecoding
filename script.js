@@ -17,6 +17,7 @@ const TRANSLATIONS = {
       tools: 'เครื่องมือ',
       projects: 'ผลงาน',
       assessment: 'การประเมินผล',
+      register: 'ลงทะเบียน',
       faq: 'FAQ',
       cta: 'ดูแผนการสอน'
     },
@@ -157,6 +158,51 @@ const TRANSLATIONS = {
       copy: '© 2026 รายวิชา AI Vibe Code • สร้างด้วย HTML5, CSS3 และ JavaScript',
       top: 'กลับขึ้นด้านบน ↑'
     },
+    register: {
+      title: 'ลงทะเบียนและเก็บข้อมูลนักศึกษา',
+      desc: 'กรอกข้อมูลนักศึกษาเพื่อจัดเก็บลง Google Sheet ของรายวิชาโดยอัตโนมัติ รองรับการสำรองข้อมูลออฟไลน์และส่งออกเป็นไฟล์ CSV',
+      fStudentId: 'รหัสนักศึกษา *',
+      fFullName: 'ชื่อ-นามสกุล *',
+      fEmail: 'อีเมล *',
+      fMajor: 'คณะ / สาขาวิชา *',
+      fYear: 'ชั้นปี',
+      y1: 'ชั้นปีที่ 1',
+      y2: 'ชั้นปีที่ 2',
+      y3: 'ชั้นปีที่ 3',
+      y4: 'ชั้นปีที่ 4',
+      yOther: 'บุคคลทั่วไป / อื่นๆ',
+      fExp: 'พื้นฐานการเขียนโค้ด',
+      exp1: 'ยังไม่มีพื้นฐาน (Non-Coder)',
+      exp2: 'มีพื้นฐานเบื้องต้น',
+      exp3: 'เขียนโค้ดได้ปานกลาง – คล่อง',
+      fIdea: 'ไอเดียเว็บหรือโปรเจกต์ที่อยากสร้าง (ไม่บังคับ)',
+      submit: 'บันทึกข้อมูลลง Google Sheet',
+      submitting: 'กำลังบันทึกข้อมูล...',
+      exportCsv: 'ส่งออก CSV',
+      sheetTitle: '📊 สถานะการจัดเก็บ Google Sheet',
+      sheetDesc: 'ข้อมูลทุกชุดจะถูกจัดโครงสร้างอัตโนมัติ (วันเวลา, รหัสนักศึกษา, ชื่อ, อีเมล, สาขา, ชั้นปี, พื้นฐาน และไอเดีย) พร้อมป้องกันรหัสนักศึกษาซ้ำ',
+      connLabel: 'การเชื่อมต่ออัตโนมัติ',
+      connLocal: 'โหมดสำรองในเครื่อง (รอ URL)',
+      connOnline: 'เชื่อมต่อ Google Sheet พร้อมใช้งาน ✓',
+      savedCountLabel: 'ข้อมูลที่บันทึกไว้ในเครื่องนี้',
+      openSheet: 'เปิด Google Sheet ↗',
+      syncNow: 'ซิงก์รายการค้างส่ง ↻',
+      setupSummary: '⚙️ ตั้งค่าลิงก์ Google Apps Script (สำหรับผู้สอน)',
+      setupHint: 'นำโค้ดจากไฟล์ google-apps-script/Code.gs ไป Deploy เป็น Web App ใน Google Sheet แล้ววาง URL ด้านล่างเพื่อส่งข้อมูลเข้าชีตอัตโนมัติ:',
+      saveUrl: 'บันทึก',
+      msgSynced: 'บันทึกข้อมูลลง Google Sheet เรียบร้อยแล้ว ✓',
+      msgLocalSaved: 'บันทึกข้อมูลลงเครื่องแล้ว ✓ (ตั้งค่า Web App URL เพื่อส่งเข้า Google Sheet อัตโนมัติ หรือกดส่งออก CSV)',
+      msgUrlSaved: 'บันทึกลิงก์เชื่อมต่อ Google Apps Script เรียบร้อยแล้ว ✓',
+      msgUrlInvalid: 'กรุณากรอก URL ของ Google Apps Script ที่ขึ้นต้นด้วย https://',
+      msgNoCsvData: 'ยังไม่มีข้อมูลนักศึกษาที่บันทึกไว้ในเครื่องนี้',
+      msgSyncDone: 'ซิงก์ข้อมูลค้างส่งขึ้น Google Sheet เรียบร้อยแล้ว ✓'
+    },
+    qr: {
+      title: 'สแกน QR Code เพื่อเปิดเว็บไซต์บนมือถือ',
+      desc: 'แชร์ให้เพื่อนหรือสแกนจากหน้าจอโปรเจกเตอร์เพื่อเข้าถึงแผนการสอนและลงทะเบียนรายวิชาได้ทันที',
+      copyUrl: 'คัดลอกลิงก์',
+      download: 'ดาวน์โหลด QR'
+    },
     chat: {
       title: 'ผู้ช่วยรายวิชา AI Vibe Code',
       status: 'โหมดออฟไลน์ • ตอบจากข้อมูลในเว็บเท่านั้น',
@@ -190,6 +236,7 @@ const TRANSLATIONS = {
       tools: 'Tools',
       projects: 'Projects',
       assessment: 'Assessment',
+      register: 'Register',
       faq: 'FAQ',
       cta: 'View Syllabus'
     },
@@ -330,6 +377,51 @@ Workflow:
       copy: '© 2026 AI Vibe Code Course • Built with HTML5, CSS3 & JavaScript',
       top: 'Back to top ↑'
     },
+    register: {
+      title: 'Student Registration & Data Collection',
+      desc: 'Submit your student profile to store automatically in the course Google Sheet, with built-in offline backup and CSV export.',
+      fStudentId: 'Student ID *',
+      fFullName: 'Full Name *',
+      fEmail: 'Email *',
+      fMajor: 'Faculty / Major *',
+      fYear: 'Year',
+      y1: 'Year 1',
+      y2: 'Year 2',
+      y3: 'Year 3',
+      y4: 'Year 4',
+      yOther: 'General Public / Other',
+      fExp: 'Coding Experience',
+      exp1: 'No prior coding (Non-Coder)',
+      exp2: 'Basic fundamentals',
+      exp3: 'Intermediate – Proficient',
+      fIdea: 'Website or Project Idea (Optional)',
+      submit: 'Save to Google Sheet',
+      submitting: 'Saving...',
+      exportCsv: 'Export CSV',
+      sheetTitle: '📊 Google Sheet Auto-Storage Status',
+      sheetDesc: 'Every submission is automatically structured (Timestamp, Student ID, Name, Email, Major, Year, Experience, Idea) with duplicate ID protection.',
+      connLabel: 'Auto-Sync Status',
+      connLocal: 'Local Backup Mode (Awaiting URL)',
+      connOnline: 'Connected to Google Sheet ✓',
+      savedCountLabel: 'Saved Records on This Device',
+      openSheet: 'Open Google Sheet ↗',
+      syncNow: 'Sync Pending Records ↻',
+      setupSummary: '⚙️ Configure Google Apps Script URL (Instructor)',
+      setupHint: 'Deploy google-apps-script/Code.gs as a Web App in your Google Sheet and paste the Web App URL below for automatic saving:',
+      saveUrl: 'Save',
+      msgSynced: 'Saved directly to Google Sheet ✓',
+      msgLocalSaved: 'Saved locally ✓ (Configure the Web App URL for automatic Google Sheet sync, or export CSV anytime)',
+      msgUrlSaved: 'Google Apps Script URL saved ✓',
+      msgUrlInvalid: 'Please enter a valid https:// Google Apps Script Web App URL.',
+      msgNoCsvData: 'No local student records available to export yet.',
+      msgSyncDone: 'Pending records synced to Google Sheet ✓'
+    },
+    qr: {
+      title: 'Scan QR Code to Open on Mobile',
+      desc: 'Share with classmates or scan from the classroom screen to open the syllabus and registration form instantly.',
+      copyUrl: 'Copy URL',
+      download: 'Download QR'
+    },
     chat: {
       title: 'AI Vibe Code Assistant',
       status: 'Offline • Website content only',
@@ -420,6 +512,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollReveal();
   initActiveNavHighlight();
   initOfflineChatbot();
+  initStudentRegistration();
 
   applyFontSize(currentFontSize);
   applyLanguage(currentLang);
@@ -561,12 +654,13 @@ function applyLanguage(lang) {
     }
   });
 
-  // Sync dynamic UI text (theme label, font tooltips, syllabus toggle-all button, hero demo card, chatbot)
+  // Sync dynamic UI text (theme label, font tooltips, syllabus toggle-all button, hero demo card, chatbot, sheet status)
   applyTheme(currentTheme);
   updateFontSizeTooltips(lang);
   updateSyllabusToggleLabel();
   renderHeroDemo();
   syncChatbotLanguage();
+  updateSheetStatusUI();
 }
 
 /* 3. Mobile Navigation Drawer */
@@ -870,6 +964,19 @@ const CHAT_KNOWLEDGE = [
     en: 'Grading Breakdown (100% total):\n• Attendance & Participation: 10%\n• Weekly Workshops & Module Exercises: 40%\n• Capstone Project & Final Demo: 50%\n\nFormat: Lecture + Hands-on Workshop. Instructor, schedule, and contact details are listed in the Assessment & Info section.'
   },
   {
+    id: 'register',
+    section: '#register',
+    keywords: ['ลงทะเบียน', 'สมัครเรียน', 'เก็บข้อมูล', 'นักศึกษา', 'google sheet', 'ชีต', 'csv', 'register', 'registration', 'student', 'sheet'],
+    th: 'คุณสามารถกรอกข้อมูลนักศึกษาได้ที่ส่วน "ลงทะเบียนและเก็บข้อมูลนักศึกษา" (#register) เพื่อจัดเก็บลง Google Sheet ของรายวิชา (ID: 1NE5G79bSHJFuCZyMWb7FExFyHM8wU9kUtjermYmSnuI) โดยอัตโนมัติ พร้อมระบบสำรองออฟไลน์และส่งออกเป็นไฟล์ CSV ครับ',
+    en: 'You can submit your student profile in the Student Registration section (#register). Data is automatically structured for the course Google Sheet (ID: 1NE5G79bSHJFuCZyMWb7FExFyHM8wU9kUtjermYmSnuI) with offline backup and CSV export.'
+  },
+  {
+    id: 'qr',
+    keywords: ['qr', 'คิวอาร์', 'สแกน', 'scan', 'ลิงก์เว็บ', 'แชร์'],
+    th: 'คุณสามารถสแกน QR Code เพื่อเปิดเว็บไซต์บนมือถือ คัดลอกลิงก์ หรือดาวน์โหลดไฟล์ภาพ QR Code ได้ที่ส่วนท้ายของหน้าเว็บ (Footer) ครับ',
+    en: 'You can scan the QR Code to open this website on mobile, copy the live URL, or download the QR image in the Footer section at the bottom of the page.'
+  },
+  {
     id: 'siteFeatures',
     keywords: ['กลางวัน', 'กลางคืน', 'ภาษา', 'ตัวอักษร', 'ขนาด', 'โหมด', 'dark', 'light', 'font', 'language'],
     th: 'เว็บไซต์นี้รองรับการปรับแต่งบนแถบเมนูด้านบนครบ 3 อย่าง:\n• ปรับขนาดตัวอักษร (A- / A / A+ ได้ 4 ระดับ)\n• สลับภาษาไทย / อังกฤษ (TH | EN)\n• สลับโหมดกลางวัน / กลางคืน (Day / Night)\nโดยทุกการตั้งค่าจะถูกบันทึกไว้อัตโนมัติในเบราว์เซอร์ครับ',
@@ -1038,4 +1145,202 @@ function findOfflineAnswer(rawQuery, lang) {
 
   const dict = (TRANSLATIONS[lang] || TRANSLATIONS.th).chat;
   return { text: dict.fallback, section: null };
+}
+
+/* ==========================================================================
+   11. Student Data Collection System (Google Sheet Auto-Storage + Offline Sync)
+   ========================================================================== */
+const GOOGLE_SHEET_CONFIG = {
+  spreadsheetId: '1NE5G79bSHJFuCZyMWb7FExFyHM8wU9kUtjermYmSnuI',
+  // วาง Web App URL ที่ได้จากการ Deploy google-apps-script/Code.gs ที่นี่ (หรือตั้งค่าผ่านหน้าเว็บ)
+  defaultWebAppUrl: ''
+};
+
+const STUDENTS_STORAGE_KEY = 'ai-vibe-students';
+const ENDPOINT_STORAGE_KEY = 'ai-vibe-apps-script-url';
+
+function getAppsScriptUrl() {
+  return (localStorage.getItem(ENDPOINT_STORAGE_KEY) || GOOGLE_SHEET_CONFIG.defaultWebAppUrl || '').trim();
+}
+
+function loadLocalStudents() {
+  try {
+    const raw = localStorage.getItem(STUDENTS_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveLocalStudents(list) {
+  localStorage.setItem(STUDENTS_STORAGE_KEY, JSON.stringify(list));
+}
+
+function initStudentRegistration() {
+  const form = document.getElementById('studentForm');
+  const exportBtn = document.getElementById('exportCsvBtn');
+  const syncBtn = document.getElementById('syncPendingBtn');
+  const saveEndpointBtn = document.getElementById('saveEndpointBtn');
+  const endpointInput = document.getElementById('appsScriptUrlInput');
+
+  if (endpointInput) {
+    endpointInput.value = getAppsScriptUrl();
+  }
+
+  saveEndpointBtn?.addEventListener('click', () => {
+    const dict = (TRANSLATIONS[currentLang] || TRANSLATIONS.th).register;
+    const url = (endpointInput?.value || '').trim();
+    if (url && !url.startsWith('https://')) {
+      setFormStatus(dict.msgUrlInvalid, 'is-error');
+      return;
+    }
+    localStorage.setItem(ENDPOINT_STORAGE_KEY, url);
+    updateSheetStatusUI();
+    setFormStatus(dict.msgUrlSaved, 'is-success');
+  });
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const dict = (TRANSLATIONS[currentLang] || TRANSLATIONS.th).register;
+    const submitBtn = document.getElementById('studentSubmitBtn');
+
+    const record = {
+      timestamp: new Date().toISOString(),
+      studentId: form.studentId.value.trim(),
+      fullName: form.fullName.value.trim(),
+      email: form.email.value.trim(),
+      major: form.major.value.trim(),
+      year: form.year.value,
+      experience: form.experience.value,
+      projectIdea: form.projectIdea.value.trim(),
+      language: currentLang,
+      synced: false
+    };
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = dict.submitting;
+    }
+
+    const endpoint = getAppsScriptUrl();
+    if (endpoint) {
+      try {
+        await sendRecordToGoogleSheet(endpoint, record);
+        record.synced = true;
+      } catch {
+        record.synced = false;
+      }
+    }
+
+    // Upsert in local storage by studentId
+    const list = loadLocalStudents();
+    const existingIdx = list.findIndex((item) => item.studentId === record.studentId);
+    if (existingIdx >= 0) {
+      list[existingIdx] = record;
+    } else {
+      list.push(record);
+    }
+    saveLocalStudents(list);
+
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = dict.submit;
+    }
+
+    form.reset();
+    updateSheetStatusUI();
+    setFormStatus(record.synced ? dict.msgSynced : dict.msgLocalSaved, record.synced ? 'is-success' : 'is-warn');
+  });
+
+  syncBtn?.addEventListener('click', async () => {
+    const dict = (TRANSLATIONS[currentLang] || TRANSLATIONS.th).register;
+    const endpoint = getAppsScriptUrl();
+    if (!endpoint) return;
+
+    const list = loadLocalStudents();
+    let changed = false;
+    for (const item of list) {
+      if (!item.synced) {
+        try {
+          await sendRecordToGoogleSheet(endpoint, item);
+          item.synced = true;
+          changed = true;
+        } catch {
+          // Keep pending
+        }
+      }
+    }
+    if (changed) {
+      saveLocalStudents(list);
+      updateSheetStatusUI();
+      setFormStatus(dict.msgSyncDone, 'is-success');
+    }
+  });
+
+  exportBtn?.addEventListener('click', () => {
+    const dict = (TRANSLATIONS[currentLang] || TRANSLATIONS.th).register;
+    const list = loadLocalStudents();
+    if (!list.length) {
+      setFormStatus(dict.msgNoCsvData, 'is-warn');
+      return;
+    }
+
+    const headers = ['Timestamp', 'Student ID', 'Full Name', 'Email', 'Faculty / Major', 'Year', 'Coding Experience', 'Project Idea', 'Language', 'Synced'];
+    const escapeCsv = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+    const rows = [
+      headers.join(','),
+      ...list.map((r) => [
+        r.timestamp, r.studentId, r.fullName, r.email, r.major,
+        r.year, r.experience, r.projectIdea, r.language, r.synced ? 'Yes' : 'Pending'
+      ].map(escapeCsv).join(','))
+    ];
+
+    const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'ai-vibe-code-students.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  updateSheetStatusUI();
+}
+
+async function sendRecordToGoogleSheet(endpoint, record) {
+  await fetch(endpoint, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(record)
+  });
+}
+
+function setFormStatus(message, className) {
+  const el = document.getElementById('studentFormStatus');
+  if (!el) return;
+  el.textContent = message;
+  el.className = `form-status ${className || ''}`.trim();
+}
+
+function updateSheetStatusUI() {
+  const dict = (TRANSLATIONS[currentLang] || TRANSLATIONS.th).register;
+  const badge = document.getElementById('sheetConnBadge');
+  const countEl = document.getElementById('localRecordCount');
+  const syncBtn = document.getElementById('syncPendingBtn');
+
+  const endpoint = getAppsScriptUrl();
+  const list = loadLocalStudents();
+  const pendingCount = list.filter((item) => !item.synced).length;
+
+  if (badge) {
+    badge.textContent = endpoint ? dict.connOnline : dict.connLocal;
+    badge.classList.toggle('is-connected', Boolean(endpoint));
+  }
+  if (countEl) {
+    countEl.textContent = String(list.length);
+  }
+  if (syncBtn) {
+    syncBtn.hidden = !(endpoint && pendingCount > 0);
+  }
 }

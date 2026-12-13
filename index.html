@@ -33,6 +33,7 @@
         <a href="#tools" class="nav-link" data-i18n="nav.tools">เครื่องมือ</a>
         <a href="#projects" class="nav-link" data-i18n="nav.projects">ผลงาน</a>
         <a href="#assessment" class="nav-link" data-i18n="nav.assessment">การประเมินผล</a>
+        <a href="#register" class="nav-link" data-i18n="nav.register">ลงทะเบียน</a>
         <a href="#faq" class="nav-link" data-i18n="nav.faq">FAQ</a>
       </nav>
 
@@ -642,8 +643,144 @@ themeToggle.addEventListener('click', () => {
       </div>
     </section>
 
+    <!-- Student Data Collection Section (Google Sheets Integration) -->
+    <section class="section" id="register">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">STUDENT REGISTRATION</span>
+          <h2 class="section-title" data-i18n="register.title">ลงทะเบียนและเก็บข้อมูลนักศึกษา</h2>
+          <p class="section-desc" data-i18n="register.desc">
+            กรอกข้อมูลนักศึกษาเพื่อจัดเก็บลง Google Sheet ของรายวิชาโดยอัตโนมัติ รองรับการสำรองข้อมูลออฟไลน์และส่งออกเป็นไฟล์ CSV
+          </p>
+        </div>
+
+        <div class="register-grid reveal">
+          <!-- Registration Form -->
+          <form class="panel-box register-form" id="studentForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="studentId" data-i18n="register.fStudentId">รหัสนักศึกษา *</label>
+                <input type="text" id="studentId" name="studentId" placeholder="เช่น 670123456" required />
+              </div>
+              <div class="form-group">
+                <label for="fullName" data-i18n="register.fFullName">ชื่อ-นามสกุล *</label>
+                <input type="text" id="fullName" name="fullName" placeholder="เช่น สมชาย ใจดี" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="studentEmail" data-i18n="register.fEmail">อีเมล *</label>
+                <input type="email" id="studentEmail" name="email" placeholder="student@university.ac.th" required />
+              </div>
+              <div class="form-group">
+                <label for="studentMajor" data-i18n="register.fMajor">คณะ / สาขาวิชา *</label>
+                <input type="text" id="studentMajor" name="major" placeholder="เช่น วิทยาการคอมพิวเตอร์" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="studentYear" data-i18n="register.fYear">ชั้นปี</label>
+                <select id="studentYear" name="year">
+                  <option value="Year 1" data-i18n="register.y1">ชั้นปีที่ 1</option>
+                  <option value="Year 2" data-i18n="register.y2">ชั้นปีที่ 2</option>
+                  <option value="Year 3" data-i18n="register.y3">ชั้นปีที่ 3</option>
+                  <option value="Year 4" data-i18n="register.y4">ชั้นปีที่ 4</option>
+                  <option value="Other" data-i18n="register.yOther">บุคคลทั่วไป / อื่นๆ</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="codingExp" data-i18n="register.fExp">พื้นฐานการเขียนโค้ด</label>
+                <select id="codingExp" name="experience">
+                  <option value="Beginner" data-i18n="register.exp1">ยังไม่มีพื้นฐาน (Non-Coder)</option>
+                  <option value="Basic" data-i18n="register.exp2">มีพื้นฐานเบื้องต้น</option>
+                  <option value="Intermediate" data-i18n="register.exp3">เขียนโค้ดได้ปานกลาง – คล่อง</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="projectIdea" data-i18n="register.fIdea">ไอเดียเว็บหรือโปรเจกต์ที่อยากสร้าง (ไม่บังคับ)</label>
+              <textarea id="projectIdea" name="projectIdea" rows="3" placeholder="เช่น เว็บจัดตารางอ่านหนังสือ, เว็บพอร์ตโฟลิโอ..."></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="studentSubmitBtn" data-i18n="register.submit">
+                บันทึกข้อมูลลง Google Sheet
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="exportCsvBtn" data-i18n="register.exportCsv">
+                ส่งออก CSV
+              </button>
+            </div>
+
+            <div class="form-status" id="studentFormStatus" role="status" aria-live="polite"></div>
+          </form>
+
+          <!-- Google Sheet Status & Auto-Sync Panel -->
+          <aside class="panel-box sheet-panel">
+            <h3 data-i18n="register.sheetTitle">📊 สถานะการจัดเก็บ Google Sheet</h3>
+            <p class="sheet-desc" data-i18n="register.sheetDesc">
+              ข้อมูลทุกชุดจะถูกจัดโครงสร้างอัตโนมัติ (วันเวลา, รหัสนักศึกษา, ชื่อ, อีเมล, สาขา, ชั้นปี, พื้นฐาน และไอเดีย) พร้อมป้องกันรหัสนักศึกษาซ้ำ
+            </p>
+
+            <div class="sheet-meta-box">
+              <div class="sheet-meta-row">
+                <span>Google Sheet ID</span>
+                <code class="sheet-id-code">1NE5G79bSHJFuCZyMWb7FExFyHM8wU9kUtjermYmSnuI</code>
+              </div>
+              <div class="sheet-meta-row">
+                <span data-i18n="register.connLabel">การเชื่อมต่ออัตโนมัติ</span>
+                <span class="conn-badge" id="sheetConnBadge" data-i18n="register.connLocal">โหมดสำรองในเครื่อง (รอ URL)</span>
+              </div>
+              <div class="sheet-meta-row">
+                <span data-i18n="register.savedCountLabel">ข้อมูลที่บันทึกไว้ในเครื่องนี้</span>
+                <strong id="localRecordCount">0</strong>
+              </div>
+            </div>
+
+            <div class="sheet-links">
+              <a
+                href="https://docs.google.com/spreadsheets/d/1NE5G79bSHJFuCZyMWb7FExFyHM8wU9kUtjermYmSnuI/edit"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary btn-sm"
+                data-i18n="register.openSheet"
+              >
+                เปิด Google Sheet ↗
+              </a>
+              <button type="button" class="btn btn-secondary btn-sm" id="syncPendingBtn" hidden data-i18n="register.syncNow">
+                ซิงก์รายการค้างส่ง ↻
+              </button>
+            </div>
+
+            <!-- Collapsible Apps Script Endpoint Setup -->
+            <details class="sheet-setup-details">
+              <summary data-i18n="register.setupSummary">⚙️ ตั้งค่าลิงก์ Google Apps Script (สำหรับผู้สอน)</summary>
+              <div class="sheet-setup-body">
+                <p data-i18n="register.setupHint">
+                  นำโค้ดจากไฟล์ <code>google-apps-script/Code.gs</code> ไป Deploy เป็น Web App ใน Google Sheet แล้ววาง URL ด้านล่างเพื่อส่งข้อมูลเข้าชีตอัตโนมัติ:
+                </p>
+                <div class="endpoint-row">
+                  <input
+                    type="url"
+                    id="appsScriptUrlInput"
+                    placeholder="https://script.google.com/macros/s/.../exec"
+                    aria-label="Google Apps Script Web App URL"
+                  />
+                  <button type="button" class="btn btn-primary btn-sm" id="saveEndpointBtn" data-i18n="register.saveUrl">
+                    บันทึก
+                  </button>
+                </div>
+              </div>
+            </details>
+          </aside>
+        </div>
+      </div>
+    </section>
+
     <!-- FAQ Section -->
-    <section class="section" id="faq">
+    <section class="section section-alt" id="faq">
       <div class="container container-narrow">
         <div class="section-header reveal">
           <span class="section-tag">FAQ</span>
@@ -691,15 +828,39 @@ themeToggle.addEventListener('click', () => {
     </section>
   </main>
 
-  <!-- Footer -->
+  <!-- Footer with Scannable QR Code -->
   <footer class="footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <span class="brand-icon" aria-hidden="true">⚡</span>
-        <span>AI <strong>Vibe Code</strong></span>
+    <div class="container">
+      <div class="footer-qr-card reveal">
+        <div class="qr-box">
+          <img
+            src="images/website-qr.svg"
+            alt="QR Code สำหรับสแกนเข้าสู่เว็บไซต์ AI Vibe Code"
+            width="132"
+            height="132"
+            loading="lazy"
+          />
+        </div>
+        <div class="qr-info">
+          <span class="section-tag">SCAN TO ACCESS</span>
+          <h3 data-i18n="qr.title">สแกน QR Code เพื่อเปิดเว็บไซต์บนมือถือ</h3>
+          <p data-i18n="qr.desc">แชร์ให้เพื่อนหรือสแกนจากหน้าจอโปรเจกเตอร์เพื่อเข้าถึงแผนการสอนและลงทะเบียนรายวิชาได้ทันที</p>
+          <div class="qr-url-row">
+            <code id="siteLiveUrl">https://seree999-dot.github.io/aivibecoding/</code>
+            <button type="button" class="copy-btn" data-copy-target="siteLiveUrl" data-i18n="qr.copyUrl">คัดลอกลิงก์</button>
+            <a href="images/website-qr.png" download="ai-vibe-code-qr.png" class="copy-btn" data-i18n="qr.download">ดาวน์โหลด QR</a>
+          </div>
+        </div>
       </div>
-      <p class="footer-copy" data-i18n="footer.copy">© 2026 รายวิชา AI Vibe Code • สร้างด้วย HTML5, CSS3 และ JavaScript</p>
-      <a href="#hero" class="back-to-top" data-i18n="footer.top">กลับขึ้นด้านบน ↑</a>
+
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="brand-icon" aria-hidden="true">⚡</span>
+          <span>AI <strong>Vibe Code</strong></span>
+        </div>
+        <p class="footer-copy" data-i18n="footer.copy">© 2026 รายวิชา AI Vibe Code • สร้างด้วย HTML5, CSS3 และ JavaScript</p>
+        <a href="#hero" class="back-to-top" data-i18n="footer.top">กลับขึ้นด้านบน ↑</a>
+      </div>
     </div>
   </footer>
 

@@ -1,0 +1,134 @@
+/**
+ * AI Vibe Code — Student Data Collection Backend (Google Apps Script)
+ * Target Google Sheet ID: 1NE5G79bSHJFuCZyMWb7FExFyHM8wU9kUtjermYmSnuI
+ *
+ * วิธีติดตั้ง (ใช้เวลา 1 นาที):
+ * 1. เปิด Google Sheet: https://docs.google.com/spreadsheets/d/1NE5G79bSHJFuCZyMWb7FExFyHM8wU9kUtjermYmSnuI/edit
+ * 2. ไปที่เมนู Extensions (ส่วนขยาย) > Apps Script
+ * 3. วางโค้ดนี้ลงในไฟล์ Code.gs แล้วกด Save
+ * 4. กดปุ่ม Deploy (ทำให้ใช้งานได้) > New deployment (การทำให้ใช้งานได้รายการใหม่)
+ * 5. เลือกประเภทเป็น Web app:
+ *    - Execute as: Me
+ *    - Who has access: Anyone
+ * 6. กด Deploy แล้วคัดลอก Web App URL ไปวางในหน้าเว็บ (หรือในตัวแปร GOOGLE_SHEET_CONFIG.webAppUrl ใน script.js)
+ */
+
+const SPREADSHEET_ID = '1NE5G79bSHJFuCZyMWb7FExFyHM8wU9kUtjermYmSnuI';
+const SHEET_NAME = 'Students';
+
+const HEADERS = [
+  'Timestamp',
+  'Student ID',
+  'Full Name',
+  'Email',
+  'Faculty / Major',
+  'Year',
+  'Coding Experience',
+  'Project Idea',
+  'UI Language',
+  'Status'
+];
+
+/**
+ * เตรียมชีตและหัวตารางอัตโนมัติ (สร้างให้ทันทีหากยังไม่มี)
+ */
+function getOrCreateStudentsSheet() {
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  let sheet = ss.getSheetByName(SHEET_NAME);
+
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_NAME);
+  }
+
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(HEADERS);
+    const headerRange = sheet.getRange(1, 1, 1, HEADERS.length);
+    headerRange
+      .setFontWeight('bold')
+      .setBackground('#4f46e5')
+      .setFontColor('#ffffff')
+      .setHorizontalAlignment('center');
+    sheet.setFrozenRows(1);
+    sheet.autoResizeColumns(1, HEADERS.length);
+  }
+
+  return sheet;
+}
+
+/**
+ * รับข้อมูลนักศึกษาจากหน้าเว็บผ่าน HTTP POST และจัดเก็บอัตโนมัติ
+ */
+function doPost(e) {
+  try {
+    const raw = e && e.postData && e.postData.contents ? e.postData.contents : '{}';
+    const data = JSON.parse(raw);
+
+    const sheet = getOrCreateStudentsSheet();
+    const timestamp = Utilities.formatDate(new Date(), 'Asia/Bangkok', 'yyyy-MM-dd HH:mm:ss');
+
+    const rowValues = [
+      timestamp,
+      String(data.studentId || '').trim(),
+      String(data.fullName || '').trim(),
+      String(data.email || '').trim(),
+      String(data.major || '').trim(),
+      String(data.year || '').trim(),
+      String(data.experience || '').trim(),
+      String(data.projectIdea || '').trim(),
+      String(data.language || 'th').trim(),
+      'Registered'
+    ];
+
+    // ตรวจสอบรหัสนักศึกษาซ้ำ: หากมีอยู่แล้วให้ทับแถวเดิมเพื่ออัปเดตข้อมูลล่าสุด
+    const studentId = rowValues[1];
+    const lastRow = sheet.getLastRow();
+    let updatedRow = -1;
+
+    if (studentId && lastRow > 1) {
+      const idColumn = sheet.getRange(2, 2, lastRow - 1, 1).getValues();
+      for (let i = 0; i < idColumn.length; i++) {
+        if (String(idColumn[i][0]).trim() === studentId) {
+          updatedRow = i + 2;
+          break;
+        }
+      }
+    }
+
+    if (updatedRow > 0) {
+      sheet.getRange(updatedRow, 1, 1, rowValues.length).setValues([rowValues]);
+    } else {
+      sheet.appendRow(rowValues);
+    }
+
+    return ContentService
+      .createTextOutput(JSON.stringify({
+        ok: true,
+        action: updatedRow > 0 ? 'updated' : 'inserted',
+        timestamp: timestamp
+      }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({
+        ok: false,
+        error: String(err)
+      }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+/**
+ * ตรวจสอบสถานะการเชื่อมต่อและจำนวนนักศึกษาที่ลงทะเบียนแล้ว
+ */
+function doGet() {
+  const sheet = getOrCreateStudentsSheet();
+  const count = Math.max(0, sheet.getLastRow() - 1);
+  return ContentService
+    .createTextOutput(JSON.stringify({
+      ok: true,
+      spreadsheetId: SPREADSHEET_ID,
+      sheetName: SHEET_NAME,
+      totalStudents: count
+    }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
