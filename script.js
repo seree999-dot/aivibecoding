@@ -2593,6 +2593,8 @@ function syncQuizLanguage() {
 const ACTIVITY_STORAGE_KEY = 'ai-vibe-activity-logs';
 const ACTIVITY_MAX_ENTRIES = 500;
 const ACTIVITY_SESSION_ID = 'SES-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+let activitySyncTimer = null;
+let isSyncingActivityLogs = false;
 
 function loadActivityLogs() {
   try {
@@ -2629,10 +2631,74 @@ function logActivity(action, target, detail = '') {
   logs.push(entry);
   saveActivityLogs(logs);
 
+  // ตั้งเวลาซิงก์ขึ้น Google Sheet (แท็บ ActivityLogs) อัตโนมัติแบบ Batch ทุก 4 วินาทีหลังมีกิจกรรม
+  scheduleActivityAutoSync();
+
   // อัปเดตตาราง Log แบบเรียลไทม์หากเปิดหน้าต่าง Admin อยู่
   const logsPanel = document.getElementById('adminLogsPanel');
   if (logsPanel && logsPanel.classList.contains('is-active')) {
     renderAdminLogs();
+  }
+}
+
+function scheduleActivityAutoSync(delayMs = 4000) {
+  if (activitySyncTimer) clearTimeout(activitySyncTimer);
+  activitySyncTimer = setTimeout(() => {
+    flushPendingActivityLogs(false);
+  }, delayMs);
+}
+
+async function flushPendingActivityLogs(showUiFeedback = false) {
+  if (isSyncingActivityLogs) return;
+  const endpoint = getAppsScriptUrl();
+  const dict = (TRANSLATIONS[currentLang] || TRANSLATIONS.th).admin;
+  const statusEl = document.getElementById('adminLogStatus');
+
+  const logs = loadActivityLogs();
+  const pendingIndices = [];
+  const pendingLogs = [];
+  logs.forEach((item, idx) => {
+    if (!item.synced) {
+      pendingIndices.push(idx);
+      pendingLogs.push(item);
+    }
+  });
+
+  if (!endpoint || !pendingLogs.length) {
+    if (showUiFeedback && statusEl) {
+      statusEl.textContent = dict.logSyncNone;
+      statusEl.className = 'form-status is-warn';
+    }
+    return;
+  }
+
+  isSyncingActivityLogs = true;
+  try {
+    await sendRecordToGoogleSheet(endpoint, { type: 'activity_batch', logs: pendingLogs });
+    const latestLogs = loadActivityLogs();
+    const sentTimestamps = new Set(pendingLogs.map((l) => `${l.timestamp}|${l.action}|${l.target}`));
+    latestLogs.forEach((l) => {
+      if (sentTimestamps.has(`${l.timestamp}|${l.action}|${l.target}`)) {
+        l.synced = true;
+      }
+    });
+    saveActivityLogs(latestLogs);
+
+    const logsPanel = document.getElementById('adminLogsPanel');
+    if (logsPanel && logsPanel.classList.contains('is-active')) {
+      renderAdminLogs();
+    }
+    if (showUiFeedback && statusEl) {
+      statusEl.textContent = dict.logSyncSuccess;
+      statusEl.className = 'form-status is-success';
+    }
+  } catch {
+    if (showUiFeedback && statusEl) {
+      statusEl.textContent = dict.loadedFallback;
+      statusEl.className = 'form-status is-warn';
+    }
+  } finally {
+    isSyncingActivityLogs = false;
   }
 }
 
@@ -2711,8 +2777,16 @@ function initActivityLogger() {
     if (q) logActivity('chatbot_ask', 'chatForm', q);
   });
 
+  // ซิงก์ Log อัตโนมัติเมื่อผู้ใช้สลับแท็บหรือปิดหน้าเว็บ
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      flushPendingActivityLogs(false);
+    }
+  });
+
   // ผูกแท็บและปุ่มจัดการ Logfile ในหน้า Admin
   initAdminLogsUI();
+  scheduleActivityAutoSync(2500);
 }
 
 function initAdminLogsUI() {
@@ -2763,36 +2837,8 @@ function initAdminLogsUI() {
     downloadTextFile('\uFEFF' + rows.join('\n'), 'ai-vibe-code-activity-logs.csv', 'text/csv;charset=utf-8;');
   });
 
-  document.getElementById('syncLogsSheetBtn')?.addEventListener('click', async () => {
-    const dict = (TRANSLATIONS[currentLang] || TRANSLATIONS.th).admin;
-    const statusEl = document.getElementById('adminLogStatus');
-    const endpoint = getAppsScriptUrl();
-    const logs = loadActivityLogs();
-    const pending = logs.filter((l) => !l.synced);
-
-    if (!endpoint || !pending.length) {
-      if (statusEl) {
-        statusEl.textContent = dict.logSyncNone;
-        statusEl.className = 'form-status is-warn';
-      }
-      return;
-    }
-
-    try {
-      await sendRecordToGoogleSheet(endpoint, { type: 'activity_batch', logs: pending });
-      logs.forEach((l) => { l.synced = true; });
-      saveActivityLogs(logs);
-      renderAdminLogs();
-      if (statusEl) {
-        statusEl.textContent = dict.logSyncSuccess;
-        statusEl.className = 'form-status is-success';
-      }
-    } catch {
-      if (statusEl) {
-        statusEl.textContent = dict.loadedFallback;
-        statusEl.className = 'form-status is-warn';
-      }
-    }
+  document.getElementById('syncLogsSheetBtn')?.addEventListener('click', () => {
+    flushPendingActivityLogs(true);
   });
 
   document.getElementById('clearLogsBtn')?.addEventListener('click', () => {
