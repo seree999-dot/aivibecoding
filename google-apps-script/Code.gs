@@ -16,6 +16,7 @@
 const SPREADSHEET_ID = '1NE5G79bSHJFuCZyMWb7FExFyHM8wU9kUtjermYmSnuI';
 const SHEET_NAME = 'Students';
 const QUIZ_SHEET_NAME = 'QuizScores';
+const CHAT_SHEET_NAME = 'ChatLogs';
 
 const HEADERS = [
   'Timestamp',
@@ -38,6 +39,14 @@ const QUIZ_HEADERS = [
   'Total',
   'Percent',
   'Result',
+  'UI Language'
+];
+
+const CHAT_HEADERS = [
+  'Timestamp',
+  'Question',
+  'Answer',
+  'Matched Topic',
   'UI Language'
 ];
 
@@ -90,14 +99,52 @@ function getOrCreateQuizSheet() {
   return sheet;
 }
 
+function getOrCreateChatSheet() {
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  let sheet = ss.getSheetByName(CHAT_SHEET_NAME);
+
+  if (!sheet) {
+    sheet = ss.insertSheet(CHAT_SHEET_NAME);
+  }
+
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(CHAT_HEADERS);
+    const headerRange = sheet.getRange(1, 1, 1, CHAT_HEADERS.length);
+    headerRange
+      .setFontWeight('bold')
+      .setBackground('#7c3aed')
+      .setFontColor('#ffffff')
+      .setHorizontalAlignment('center');
+    sheet.setFrozenRows(1);
+    sheet.autoResizeColumns(1, CHAT_HEADERS.length);
+  }
+
+  return sheet;
+}
+
 /**
- * รับข้อมูลนักศึกษาหรือคะแนนแบบทดสอบจากหน้าเว็บผ่าน HTTP POST และจัดเก็บอัตโนมัติ
+ * รับข้อมูลนักศึกษา คะแนนแบบทดสอบ หรือประวัติถาม-ตอบ Chatbot ผ่าน HTTP POST
  */
 function doPost(e) {
   try {
     const raw = e && e.postData && e.postData.contents ? e.postData.contents : '{}';
     const data = JSON.parse(raw);
     const timestamp = Utilities.formatDate(new Date(), 'Asia/Bangkok', 'yyyy-MM-dd HH:mm:ss');
+
+    if (data.type === 'chat') {
+      const chatSheet = getOrCreateChatSheet();
+      const chatRow = [
+        timestamp,
+        String(data.question || '').trim(),
+        String(data.answer || '').trim(),
+        String(data.matchedTopic || 'fallback').trim(),
+        String(data.language || 'th').trim()
+      ];
+      chatSheet.appendRow(chatRow);
+      return ContentService
+        .createTextOutput(JSON.stringify({ ok: true, type: 'chat', timestamp: timestamp }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
 
     if (data.type === 'quiz') {
       const quizSheet = getOrCreateQuizSheet();

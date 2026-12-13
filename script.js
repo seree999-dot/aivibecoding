@@ -278,8 +278,10 @@ const TRANSLATIONS = {
       status: 'โหมดออฟไลน์ • ตอบจากข้อมูลในเว็บเท่านั้น',
       fabLabel: 'ถาม-ตอบ',
       placeholder: 'พิมพ์คำถามเกี่ยวกับรายวิชา...',
+      exportTitle: 'ส่งออกประวัติถาม-ตอบ (CSV)',
       clearTitle: 'ล้างบทสนทนา',
       closeTitle: 'ปิดหน้าต่างแชท',
+      noLogsYet: 'ยังไม่มีประวัติถาม-ตอบที่บันทึกไว้ครับ ลองพิมพ์คำถามก่อนนะครับ',
       welcome: 'สวัสดีครับ! ผมคือผู้ช่วยถาม-ตอบแบบออฟไลน์ของรายวิชา AI Vibe Code\nถามข้อมูลเกี่ยวกับเนื้อหา 6 โมดูล, เครื่องมือ, ตัวอย่างผลงาน, เกณฑ์การประเมินผล หรือ FAQ ในเว็บไซต์นี้ได้เลยครับ',
       fallback: 'ขออภัยครับ ผมสามารถตอบได้เฉพาะข้อมูลที่มีอยู่ในเว็บไซต์รายวิชา AI Vibe Code เท่านั้น\n\nลองถามเกี่ยวกับ:\n• AI Vibe Code คืออะไร / เหมาะกับใคร\n• โครงสร้างบทเรียนทั้ง 6 โมดูล\n• เครื่องมือที่ใช้เรียนและตัวอย่างผลงาน\n• เกณฑ์การประเมินผลและข้อมูลรายวิชา\n• คำถามที่พบบ่อย (FAQ)',
       gotoPrefix: 'ไปยังส่วนที่เกี่ยวข้อง →',
@@ -567,8 +569,10 @@ Workflow:
       status: 'Offline • Website content only',
       fabLabel: 'Q&A Bot',
       placeholder: 'Ask about this course...',
+      exportTitle: 'Export Q&A History (CSV)',
       clearTitle: 'Clear chat',
       closeTitle: 'Close chat',
+      noLogsYet: 'No Q&A history saved yet. Ask a question first!',
       welcome: 'Hi! I am the offline Q&A assistant for the AI Vibe Code course.\nAsk me anything covered on this website: the 6 modules, tools, sample projects, grading, or FAQ!',
       fallback: 'Sorry, I can only answer questions based strictly on the information in the AI Vibe Code course website.\n\nTry asking about:\n• What AI Vibe Code is & who it is for\n• The 6 course modules (Syllabus)\n• Tools, Tech Stack & Sample Projects\n• Grading breakdown & course details\n• Frequently Asked Questions (FAQ)',
       gotoPrefix: 'Jump to section →',
@@ -1135,11 +1139,31 @@ const CHAT_KNOWLEDGE = [
   }
 ];
 
+const CHAT_LOGS_STORAGE_KEY = 'ai-vibe-chat-logs';
+
+function loadChatLogs() {
+  try {
+    const raw = localStorage.getItem(CHAT_LOGS_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveChatLogs(logs) {
+  try {
+    localStorage.setItem(CHAT_LOGS_STORAGE_KEY, JSON.stringify(logs));
+  } catch {
+    // ignore storage quota errors
+  }
+}
+
 function initOfflineChatbot() {
   const fab = document.getElementById('chatbotFab');
   const panel = document.getElementById('chatbotPanel');
   const closeBtn = document.getElementById('chatCloseBtn');
   const clearBtn = document.getElementById('chatClearBtn');
+  const exportBtn = document.getElementById('chatExportBtn');
   const form = document.getElementById('chatForm');
   const input = document.getElementById('chatInput');
 
@@ -1165,6 +1189,10 @@ function initOfflineChatbot() {
     resetChatMessages();
   });
 
+  exportBtn?.addEventListener('click', () => {
+    exportChatLogsCsv();
+  });
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && panel.classList.contains('is-open')) {
       setOpen(false);
@@ -1179,12 +1207,49 @@ function initOfflineChatbot() {
     input.value = '';
   });
 
+  restoreChatHistory();
+}
+
+function restoreChatHistory() {
   resetChatMessages();
+  const logs = loadChatLogs();
+  // แสดงประวัติล่าสุด 20 คู่ถาม-ตอบ เพื่อให้เปิดกลับมาอ่านต่อได้ทันที
+  logs.slice(-20).forEach((entry) => {
+    appendChatMessage('user', entry.question);
+    appendChatMessage('bot', entry.answer, entry.section || null);
+  });
+}
+
+function exportChatLogsCsv() {
+  const logs = loadChatLogs();
+  const dict = (TRANSLATIONS[currentLang] || TRANSLATIONS.th).chat;
+  if (!logs.length) {
+    appendChatMessage('bot', dict.noLogsYet);
+    return;
+  }
+
+  const headers = ['Timestamp', 'Question', 'Answer', 'Matched Topic', 'Language'];
+  const escapeCsv = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+  const rows = [
+    headers.join(','),
+    ...logs.map((r) => [
+      r.timestamp, r.question, r.answer, r.matchedTopic || 'fallback', r.language || 'th'
+    ].map(escapeCsv).join(','))
+  ];
+
+  const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'ai-vibe-code-chat-logs.csv';
+  a.click();
+  URL.revokeObjectURL(url);
 }
 
 function syncChatbotLanguage() {
   const dict = (TRANSLATIONS[currentLang] || TRANSLATIONS.th).chat;
   const input = document.getElementById('chatInput');
+  const exportBtn = document.getElementById('chatExportBtn');
   const clearBtn = document.getElementById('chatClearBtn');
   const closeBtn = document.getElementById('chatCloseBtn');
   const messagesEl = document.getElementById('chatMessages');
@@ -1192,6 +1257,10 @@ function syncChatbotLanguage() {
   if (input) {
     input.placeholder = dict.placeholder;
     input.setAttribute('aria-label', dict.placeholder);
+  }
+  if (exportBtn) {
+    exportBtn.title = dict.exportTitle;
+    exportBtn.setAttribute('aria-label', dict.exportTitle);
   }
   if (clearBtn) {
     clearBtn.title = dict.clearTitle;
@@ -1243,6 +1312,28 @@ function handleUserQuestion(query) {
   appendChatMessage('user', query);
   const answer = findOfflineAnswer(query, currentLang);
   appendChatMessage('bot', answer.text, answer.section);
+
+  // เก็บประวัติทั้งคำถามและคำตอบลงเครื่อง (localStorage) และส่งไปเก็บที่ Google Sheet (แท็บ ChatLogs) อัตโนมัติ
+  const logEntry = {
+    type: 'chat',
+    timestamp: new Date().toISOString(),
+    question: query,
+    answer: answer.text,
+    matchedTopic: answer.topicId || 'fallback',
+    section: answer.section || null,
+    language: currentLang
+  };
+
+  const logs = loadChatLogs();
+  logs.push(logEntry);
+  saveChatLogs(logs);
+
+  const endpoint = getAppsScriptUrl();
+  if (endpoint) {
+    sendRecordToGoogleSheet(endpoint, logEntry).catch(() => {
+      // ยังคงใช้งานแบบออฟไลน์ได้ปกติหากไม่มีอินเทอร์เน็ต
+    });
+  }
 }
 
 function appendChatMessage(role, text, sectionHref) {
@@ -1290,12 +1381,13 @@ function findOfflineAnswer(rawQuery, lang) {
   if (bestEntry && bestScore > 0) {
     return {
       text: bestEntry[lang] || bestEntry.th,
-      section: bestEntry.section || null
+      section: bestEntry.section || null,
+      topicId: bestEntry.id
     };
   }
 
   const dict = (TRANSLATIONS[lang] || TRANSLATIONS.th).chat;
-  return { text: dict.fallback, section: null };
+  return { text: dict.fallback, section: null, topicId: 'fallback' };
 }
 
 /* ==========================================================================

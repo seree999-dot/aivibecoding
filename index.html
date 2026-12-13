@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <!-- Ambient Background Orbs -->
@@ -997,6 +997,13 @@ themeToggle.addEventListener('click', () => {
           <button
             type="button"
             class="chat-icon-btn"
+            id="chatExportBtn"
+            title="ส่งออกประวัติถาม-ตอบ (CSV)"
+            aria-label="ส่งออกประวัติถาม-ตอบ (CSV)"
+          >📥</button>
+          <button
+            type="button"
+            class="chat-icon-btn"
             id="chatClearBtn"
             title="ล้างบทสนทนา"
             aria-label="ล้างบทสนทนา"
@@ -1181,6 +1188,6 @@ themeToggle.addEventListener('click', () => {
     </div>
   </div>
 
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
