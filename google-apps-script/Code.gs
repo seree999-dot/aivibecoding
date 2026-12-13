@@ -118,17 +118,45 @@ function doPost(e) {
 }
 
 /**
- * ตรวจสอบสถานะการเชื่อมต่อและจำนวนนักศึกษาที่ลงทะเบียนแล้ว
+ * ตรวจสอบสถานะการเชื่อมต่อ จำนวนนักศึกษา และดึงรายการทั้งหมดสำหรับหน้า Admin (?action=list)
  */
-function doGet() {
+function doGet(e) {
   const sheet = getOrCreateStudentsSheet();
-  const count = Math.max(0, sheet.getLastRow() - 1);
+  const lastRow = sheet.getLastRow();
+  const count = Math.max(0, lastRow - 1);
+  const action = e && e.parameter && e.parameter.action ? String(e.parameter.action) : '';
+
+  const payload = {
+    ok: true,
+    spreadsheetId: SPREADSHEET_ID,
+    sheetName: SHEET_NAME,
+    totalStudents: count
+  };
+
+  if (action === 'list' && lastRow > 1) {
+    const rows = sheet.getRange(2, 1, lastRow - 1, HEADERS.length).getValues();
+    payload.students = rows.map(function (r) {
+      return {
+        timestamp: r[0] instanceof Date
+          ? Utilities.formatDate(r[0], 'Asia/Bangkok', 'yyyy-MM-dd HH:mm:ss')
+          : String(r[0] || ''),
+        studentId: String(r[1] || ''),
+        fullName: String(r[2] || ''),
+        email: String(r[3] || ''),
+        major: String(r[4] || ''),
+        year: String(r[5] || ''),
+        experience: String(r[6] || ''),
+        projectIdea: String(r[7] || ''),
+        language: String(r[8] || 'th'),
+        status: String(r[9] || 'Registered'),
+        synced: true
+      };
+    });
+  } else if (action === 'list') {
+    payload.students = [];
+  }
+
   return ContentService
-    .createTextOutput(JSON.stringify({
-      ok: true,
-      spreadsheetId: SPREADSHEET_ID,
-      sheetName: SHEET_NAME,
-      totalStudents: count
-    }))
+    .createTextOutput(JSON.stringify(payload))
     .setMimeType(ContentService.MimeType.JSON);
 }

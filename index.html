@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <!-- Ambient Background Orbs -->
@@ -752,6 +752,9 @@ themeToggle.addEventListener('click', () => {
               <button type="button" class="btn btn-secondary btn-sm" id="syncPendingBtn" hidden data-i18n="register.syncNow">
                 ซิงก์รายการค้างส่ง ↻
               </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="openAdminFromSheetBtn" data-i18n="admin.openBtn">
+                🔐 รายงาน Admin
+              </button>
             </div>
 
             <!-- Collapsible Apps Script Endpoint Setup -->
@@ -859,7 +862,10 @@ themeToggle.addEventListener('click', () => {
           <span>AI <strong>Vibe Code</strong></span>
         </div>
         <p class="footer-copy" data-i18n="footer.copy">© 2026 รายวิชา AI Vibe Code • สร้างด้วย HTML5, CSS3 และ JavaScript</p>
-        <a href="#hero" class="back-to-top" data-i18n="footer.top">กลับขึ้นด้านบน ↑</a>
+        <div class="footer-right-actions">
+          <button type="button" class="admin-footer-btn" id="openAdminFooterBtn" data-i18n="admin.openBtn">🔐 รายงาน Admin</button>
+          <a href="#hero" class="back-to-top" data-i18n="footer.top">กลับขึ้นด้านบน ↑</a>
+        </div>
       </div>
     </div>
   </footer>
@@ -934,6 +940,143 @@ themeToggle.addEventListener('click', () => {
     </button>
   </div>
 
-  <script src="script.js?v=3"></script>
+  <!-- Admin Registration Report Modal -->
+  <div class="admin-modal-overlay" id="adminModalOverlay" aria-hidden="true">
+    <div class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+      <header class="admin-modal-header">
+        <div class="admin-title-group">
+          <span class="admin-badge-icon" aria-hidden="true">🔐</span>
+          <div>
+            <h2 id="adminModalTitle" data-i18n="admin.modalTitle">ระบบรายงานผลการลงทะเบียน (Admin)</h2>
+            <p class="admin-subtitle" data-i18n="admin.modalSubtitle">สรุปข้อมูลนักศึกษาที่ลงทะเบียนรายวิชา AI Vibe Code</p>
+          </div>
+        </div>
+        <div class="admin-header-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="adminLogoutBtn" hidden data-i18n="admin.logout">ออกจากระบบ</button>
+          <button type="button" class="chat-icon-btn" id="adminCloseBtn" aria-label="ปิดหน้าต่าง Admin" title="ปิด">✕</button>
+        </div>
+      </header>
+
+      <!-- Login View -->
+      <div class="admin-login-view" id="adminLoginView">
+        <form class="admin-login-form" id="adminLoginForm">
+          <div class="admin-lock-circle" aria-hidden="true">🛡️</div>
+          <h3 data-i18n="admin.loginHeading">เข้าสู่ระบบผู้ดูแลรายวิชา</h3>
+          <p data-i18n="admin.loginDesc">กรุณากรอกรหัสผ่านผู้ดูแลระบบเพื่อดูรายงานสรุปและรายชื่อนักศึกษา</p>
+          <div class="form-group">
+            <label for="adminPasswordInput" data-i18n="admin.passwordLabel">รหัสผ่าน Admin</label>
+            <input
+              type="password"
+              id="adminPasswordInput"
+              placeholder="••••••••"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+          <div class="form-status" id="adminLoginError" role="alert"></div>
+          <button type="submit" class="btn btn-primary" data-i18n="admin.loginBtn">เข้าสู่ระบบ</button>
+        </form>
+      </div>
+
+      <!-- Dashboard View -->
+      <div class="admin-dashboard-view" id="adminDashboardView" hidden>
+        <!-- KPI Summary Cards -->
+        <div class="admin-kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="admin.kpiTotal">นักศึกษาทั้งหมด</span>
+            <strong class="kpi-value" id="kpiTotal">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="admin.kpiSynced">ซิงก์ลง Sheet แล้ว</span>
+            <strong class="kpi-value kpi-success" id="kpiSynced">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="admin.kpiPending">ค้างส่ง / ในเครื่อง</span>
+            <strong class="kpi-value kpi-warn" id="kpiPending">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="admin.kpiMajors">จำนวนสาขาวิชา</span>
+            <strong class="kpi-value kpi-accent" id="kpiMajors">0</strong>
+          </div>
+        </div>
+
+        <!-- Breakdown Charts -->
+        <div class="admin-charts-grid">
+          <div class="admin-chart-box">
+            <h4 data-i18n="admin.chartExp">สรุปตามพื้นฐานการเขียนโค้ด</h4>
+            <div class="admin-bar-list" id="adminExpChart"></div>
+          </div>
+          <div class="admin-chart-box">
+            <h4 data-i18n="admin.chartYear">สรุปตามชั้นปี</h4>
+            <div class="admin-bar-list" id="adminYearChart"></div>
+          </div>
+        </div>
+
+        <!-- Toolbar: Search, Filters & Actions -->
+        <div class="admin-toolbar">
+          <div class="admin-filters">
+            <input
+              type="search"
+              id="adminSearchInput"
+              class="admin-search"
+              placeholder="ค้นหารหัส, ชื่อ, อีเมล, สาขา..."
+              aria-label="ค้นหารายชื่อนักศึกษา"
+            />
+            <select id="adminYearFilter" aria-label="กรองตามชั้นปี">
+              <option value="all" data-i18n="admin.filterAllYears">ทุกชั้นปี</option>
+              <option value="Year 1" data-i18n="register.y1">ชั้นปีที่ 1</option>
+              <option value="Year 2" data-i18n="register.y2">ชั้นปีที่ 2</option>
+              <option value="Year 3" data-i18n="register.y3">ชั้นปีที่ 3</option>
+              <option value="Year 4" data-i18n="register.y4">ชั้นปีที่ 4</option>
+              <option value="Other" data-i18n="register.yOther">บุคคลทั่วไป / อื่นๆ</option>
+            </select>
+            <select id="adminExpFilter" aria-label="กรองตามพื้นฐาน">
+              <option value="all" data-i18n="admin.filterAllExp">ทุกระดับพื้นฐาน</option>
+              <option value="Beginner" data-i18n="register.exp1">ยังไม่มีพื้นฐาน (Non-Coder)</option>
+              <option value="Basic" data-i18n="register.exp2">มีพื้นฐานเบื้องต้น</option>
+              <option value="Intermediate" data-i18n="register.exp3">เขียนโค้ดได้ปานกลาง – คล่อง</option>
+            </select>
+          </div>
+
+          <div class="admin-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="adminRefreshBtn" data-i18n="admin.refreshSheet">
+              ↻ โหลดจาก Google Sheet
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="adminExportBtn" data-i18n="admin.exportReport">
+              📥 ส่งออก CSV
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" id="adminPrintBtn" data-i18n="admin.printReport">
+              🖨️ พิมพ์รายงาน
+            </button>
+          </div>
+        </div>
+
+        <div class="form-status" id="adminReportStatus" role="status" aria-live="polite"></div>
+
+        <!-- Student Table -->
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th data-i18n="admin.colTime">วันเวลา</th>
+                <th data-i18n="admin.colId">รหัสนักศึกษา</th>
+                <th data-i18n="admin.colName">ชื่อ-นามสกุล</th>
+                <th data-i18n="admin.colEmail">อีเมล</th>
+                <th data-i18n="admin.colMajor">สาขาวิชา</th>
+                <th data-i18n="admin.colYear">ชั้นปี</th>
+                <th data-i18n="admin.colExp">พื้นฐาน</th>
+                <th data-i18n="admin.colIdea">ไอเดียโปรเจกต์</th>
+                <th data-i18n="admin.colStatus">สถานะ</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js?v=4"></script>
 </body>
 </html>

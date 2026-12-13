@@ -203,6 +203,44 @@ const TRANSLATIONS = {
       copyUrl: 'คัดลอกลิงก์',
       download: 'ดาวน์โหลด QR'
     },
+    admin: {
+      openBtn: '🔐 รายงาน Admin',
+      modalTitle: 'ระบบรายงานผลการลงทะเบียน (Admin)',
+      modalSubtitle: 'สรุปข้อมูลนักศึกษาที่ลงทะเบียนรายวิชา AI Vibe Code',
+      logout: 'ออกจากระบบ',
+      loginHeading: 'เข้าสู่ระบบผู้ดูแลรายวิชา',
+      loginDesc: 'กรุณากรอกรหัสผ่านผู้ดูแลระบบเพื่อดูรายงานสรุปและรายชื่อนักศึกษา',
+      passwordLabel: 'รหัสผ่าน Admin',
+      loginBtn: 'เข้าสู่ระบบ',
+      wrongPassword: 'รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง',
+      kpiTotal: 'นักศึกษาทั้งหมด',
+      kpiSynced: 'ซิงก์ลง Sheet แล้ว',
+      kpiPending: 'ค้างส่ง / ในเครื่อง',
+      kpiMajors: 'จำนวนสาขาวิชา',
+      chartExp: 'สรุปตามพื้นฐานการเขียนโค้ด',
+      chartYear: 'สรุปตามชั้นปี',
+      searchPlaceholder: 'ค้นหารหัส, ชื่อ, อีเมล, สาขา...',
+      filterAllYears: 'ทุกชั้นปี',
+      filterAllExp: 'ทุกระดับพื้นฐาน',
+      refreshSheet: '↻ โหลดจาก Google Sheet',
+      exportReport: '📥 ส่งออก CSV',
+      printReport: '🖨️ พิมพ์รายงาน',
+      colTime: 'วันเวลา',
+      colId: 'รหัสนักศึกษา',
+      colName: 'ชื่อ-นามสกุล',
+      colEmail: 'อีเมล',
+      colMajor: 'สาขาวิชา',
+      colYear: 'ชั้นปี',
+      colExp: 'พื้นฐาน',
+      colIdea: 'ไอเดียโปรเจกต์',
+      colStatus: 'สถานะ',
+      statusSynced: 'ลง Sheet แล้ว',
+      statusPending: 'รอซิงก์',
+      emptyTable: 'ยังไม่มีข้อมูลนักศึกษาที่ตรงกับเงื่อนไข',
+      loadingSheet: 'กำลังดึงข้อมูลล่าสุดจาก Google Sheet...',
+      loadedSheet: 'ดึงข้อมูลจาก Google Sheet เรียบร้อยแล้ว ✓',
+      loadedFallback: 'แสดงข้อมูลที่บันทึกไว้ในเครื่อง (หากต้องการดึงรายชื่อจาก Sheet ให้อัปเดต Deploy Code.gs เวอร์ชันล่าสุด)'
+    },
     chat: {
       title: 'ผู้ช่วยรายวิชา AI Vibe Code',
       status: 'โหมดออฟไลน์ • ตอบจากข้อมูลในเว็บเท่านั้น',
@@ -422,6 +460,44 @@ Workflow:
       copyUrl: 'Copy URL',
       download: 'Download QR'
     },
+    admin: {
+      openBtn: '🔐 Admin Report',
+      modalTitle: 'Registration Report Dashboard (Admin)',
+      modalSubtitle: 'Summary and roster of students registered for AI Vibe Code',
+      logout: 'Logout',
+      loginHeading: 'Course Administrator Login',
+      loginDesc: 'Enter the administrator password to view registration analytics and student records.',
+      passwordLabel: 'Admin Password',
+      loginBtn: 'Sign In',
+      wrongPassword: 'Incorrect password. Please try again.',
+      kpiTotal: 'Total Students',
+      kpiSynced: 'Synced to Sheet',
+      kpiPending: 'Pending / Local',
+      kpiMajors: 'Unique Majors',
+      chartExp: 'By Coding Experience',
+      chartYear: 'By Study Year',
+      searchPlaceholder: 'Search ID, name, email, major...',
+      filterAllYears: 'All Years',
+      filterAllExp: 'All Experience Levels',
+      refreshSheet: '↻ Refresh from Sheet',
+      exportReport: '📥 Export CSV',
+      printReport: '🖨️ Print Report',
+      colTime: 'Timestamp',
+      colId: 'Student ID',
+      colName: 'Full Name',
+      colEmail: 'Email',
+      colMajor: 'Major',
+      colYear: 'Year',
+      colExp: 'Experience',
+      colIdea: 'Project Idea',
+      colStatus: 'Status',
+      statusSynced: 'Synced',
+      statusPending: 'Pending',
+      emptyTable: 'No student records match the current filter.',
+      loadingSheet: 'Fetching latest records from Google Sheet...',
+      loadedSheet: 'Loaded latest records from Google Sheet ✓',
+      loadedFallback: 'Showing local device records (re-deploy latest Code.gs to fetch full Sheet roster).'
+    },
     chat: {
       title: 'AI Vibe Code Assistant',
       status: 'Offline • Website content only',
@@ -513,6 +589,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initActiveNavHighlight();
   initOfflineChatbot();
   initStudentRegistration();
+  initAdminReport();
 
   applyFontSize(currentFontSize);
   applyLanguage(currentLang);
@@ -661,6 +738,7 @@ function applyLanguage(lang) {
   renderHeroDemo();
   syncChatbotLanguage();
   updateSheetStatusUI();
+  syncAdminLanguage();
 }
 
 /* 3. Mobile Navigation Drawer */
@@ -1413,5 +1491,316 @@ function updateSheetStatusUI() {
   }
   if (syncBtn) {
     syncBtn.hidden = !(endpoint && pendingCount > 0);
+  }
+}
+
+/* ==========================================================================
+   12. Admin Registration Report System (Password: admin1234)
+   ========================================================================== */
+const ADMIN_PASSCODE = 'admin1234';
+const ADMIN_SESSION_KEY = 'ai-vibe-admin-auth';
+let adminRecords = [];
+
+function initAdminReport() {
+  const overlay = document.getElementById('adminModalOverlay');
+  const openBtn1 = document.getElementById('openAdminFromSheetBtn');
+  const openBtn2 = document.getElementById('openAdminFooterBtn');
+  const closeBtn = document.getElementById('adminCloseBtn');
+  const logoutBtn = document.getElementById('adminLogoutBtn');
+  const loginForm = document.getElementById('adminLoginForm');
+  const passwordInput = document.getElementById('adminPasswordInput');
+  const loginError = document.getElementById('adminLoginError');
+
+  const searchInput = document.getElementById('adminSearchInput');
+  const yearFilter = document.getElementById('adminYearFilter');
+  const expFilter = document.getElementById('adminExpFilter');
+  const refreshBtn = document.getElementById('adminRefreshBtn');
+  const exportBtn = document.getElementById('adminExportBtn');
+  const printBtn = document.getElementById('adminPrintBtn');
+
+  if (!overlay) return;
+
+  const openModal = () => {
+    overlay.classList.add('is-open');
+    overlay.setAttribute('aria-hidden', 'false');
+    if (sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true') {
+      showAdminDashboard();
+    } else {
+      showAdminLogin();
+      setTimeout(() => passwordInput?.focus(), 160);
+    }
+  };
+
+  const closeModal = () => {
+    overlay.classList.remove('is-open');
+    overlay.setAttribute('aria-hidden', 'true');
+  };
+
+  openBtn1?.addEventListener('click', openModal);
+  openBtn2?.addEventListener('click', openModal);
+  closeBtn?.addEventListener('click', closeModal);
+
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) closeModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && overlay.classList.contains('is-open')) {
+      closeModal();
+    }
+  });
+
+  loginForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const dict = (TRANSLATIONS[currentLang] || TRANSLATIONS.th).admin;
+    const entered = (passwordInput?.value || '').trim();
+
+    if (entered === ADMIN_PASSCODE) {
+      sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
+      if (passwordInput) passwordInput.value = '';
+      if (loginError) loginError.textContent = '';
+      showAdminDashboard();
+    } else {
+      if (loginError) {
+        loginError.textContent = dict.wrongPassword;
+        loginError.className = 'form-status is-error';
+      }
+      passwordInput?.select();
+    }
+  });
+
+  logoutBtn?.addEventListener('click', () => {
+    sessionStorage.removeItem(ADMIN_SESSION_KEY);
+    showAdminLogin();
+  });
+
+  searchInput?.addEventListener('input', renderAdminReport);
+  yearFilter?.addEventListener('change', renderAdminReport);
+  expFilter?.addEventListener('change', renderAdminReport);
+
+  refreshBtn?.addEventListener('click', () => loadAdminDataFromSheet());
+
+  exportBtn?.addEventListener('click', () => {
+    const filtered = getFilteredAdminRecords();
+    if (!filtered.length) return;
+    const headers = ['Timestamp', 'Student ID', 'Full Name', 'Email', 'Faculty / Major', 'Year', 'Coding Experience', 'Project Idea', 'Status'];
+    const escapeCsv = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+    const rows = [
+      headers.join(','),
+      ...filtered.map((r) => [
+        r.timestamp, r.studentId, r.fullName, r.email, r.major,
+        r.year, r.experience, r.projectIdea, r.synced ? 'Synced' : 'Pending'
+      ].map(escapeCsv).join(','))
+    ];
+    const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'ai-vibe-code-admin-report.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  printBtn?.addEventListener('click', () => window.print());
+}
+
+function showAdminLogin() {
+  const loginView = document.getElementById('adminLoginView');
+  const dashView = document.getElementById('adminDashboardView');
+  const logoutBtn = document.getElementById('adminLogoutBtn');
+  if (loginView) loginView.hidden = false;
+  if (dashView) dashView.hidden = true;
+  if (logoutBtn) logoutBtn.hidden = true;
+}
+
+function showAdminDashboard() {
+  const loginView = document.getElementById('adminLoginView');
+  const dashView = document.getElementById('adminDashboardView');
+  const logoutBtn = document.getElementById('adminLogoutBtn');
+  if (loginView) loginView.hidden = true;
+  if (dashView) dashView.hidden = false;
+  if (logoutBtn) logoutBtn.hidden = false;
+
+  adminRecords = loadLocalStudents();
+  renderAdminReport();
+  loadAdminDataFromSheet();
+}
+
+async function loadAdminDataFromSheet() {
+  const statusEl = document.getElementById('adminReportStatus');
+  const dict = (TRANSLATIONS[currentLang] || TRANSLATIONS.th).admin;
+  const endpoint = getAppsScriptUrl();
+
+  const localList = loadLocalStudents();
+  if (!endpoint) {
+    adminRecords = localList;
+    renderAdminReport();
+    return;
+  }
+
+  if (statusEl) {
+    statusEl.textContent = dict.loadingSheet;
+    statusEl.className = 'form-status';
+  }
+
+  try {
+    const sep = endpoint.includes('?') ? '&' : '?';
+    const res = await fetch(`${endpoint}${sep}action=list`, { method: 'GET', redirect: 'follow' });
+    const data = await res.json();
+
+    if (data && data.ok && Array.isArray(data.students)) {
+      // รวมข้อมูลจาก Google Sheet และรายการที่ยังค้างอยู่ในเครื่อง (กันซ้ำด้วย studentId)
+      const mergedMap = new Map();
+      data.students.forEach((s) => mergedMap.set(s.studentId || s.email || s.timestamp, { ...s, synced: true }));
+      localList.forEach((s) => {
+        const key = s.studentId || s.email || s.timestamp;
+        if (!mergedMap.has(key)) {
+          mergedMap.set(key, s);
+        }
+      });
+      adminRecords = Array.from(mergedMap.values());
+      renderAdminReport();
+      if (statusEl) {
+        statusEl.textContent = dict.loadedSheet;
+        statusEl.className = 'form-status is-success';
+      }
+      return;
+    }
+  } catch {
+    // Fallback to local records
+  }
+
+  adminRecords = localList;
+  renderAdminReport();
+  if (statusEl) {
+    statusEl.textContent = dict.loadedFallback;
+    statusEl.className = 'form-status is-warn';
+  }
+}
+
+function getFilteredAdminRecords() {
+  const q = (document.getElementById('adminSearchInput')?.value || '').trim().toLowerCase();
+  const year = document.getElementById('adminYearFilter')?.value || 'all';
+  const exp = document.getElementById('adminExpFilter')?.value || 'all';
+
+  return adminRecords.filter((r) => {
+    if (year !== 'all' && r.year !== year) return false;
+    if (exp !== 'all' && r.experience !== exp) return false;
+    if (!q) return true;
+    const hay = [r.studentId, r.fullName, r.email, r.major, r.projectIdea].join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+}
+
+function renderAdminReport() {
+  const dict = (TRANSLATIONS[currentLang] || TRANSLATIONS.th).admin;
+  const filtered = getFilteredAdminRecords();
+
+  // KPI cards (based on all loaded records)
+  const total = adminRecords.length;
+  const synced = adminRecords.filter((r) => r.synced).length;
+  const pending = total - synced;
+  const majors = new Set(adminRecords.map((r) => (r.major || '').trim().toLowerCase()).filter(Boolean)).size;
+
+  const setTxt = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = String(val);
+  };
+  setTxt('kpiTotal', total);
+  setTxt('kpiSynced', synced);
+  setTxt('kpiPending', pending);
+  setTxt('kpiMajors', majors);
+
+  // Breakdown bars
+  renderAdminBars('adminExpChart', ['Beginner', 'Basic', 'Intermediate'], 'experience');
+  renderAdminBars('adminYearChart', ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Other'], 'year');
+
+  // Table rows
+  const tbody = document.getElementById('adminTableBody');
+  if (!tbody) return;
+  tbody.innerHTML = '';
+
+  if (!filtered.length) {
+    const tr = document.createElement('tr');
+    const td = document.createElement('td');
+    td.colSpan = 10;
+    td.className = 'admin-empty-cell';
+    td.textContent = dict.emptyTable;
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+    return;
+  }
+
+  filtered.forEach((r, idx) => {
+    const tr = document.createElement('tr');
+    const cells = [
+      String(idx + 1),
+      formatShortTime(r.timestamp),
+      r.studentId || '-',
+      r.fullName || '-',
+      r.email || '-',
+      r.major || '-',
+      r.year || '-',
+      r.experience || '-',
+      r.projectIdea || '-'
+    ];
+    cells.forEach((text) => {
+      const td = document.createElement('td');
+      td.textContent = text;
+      tr.appendChild(td);
+    });
+
+    const statusTd = document.createElement('td');
+    const pill = document.createElement('span');
+    pill.className = `status-pill ${r.synced ? 'synced' : 'pending'}`;
+    pill.textContent = r.synced ? dict.statusSynced : dict.statusPending;
+    statusTd.appendChild(pill);
+    tr.appendChild(statusTd);
+
+    tbody.appendChild(tr);
+  });
+}
+
+function renderAdminBars(containerId, categories, field) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  const total = adminRecords.length || 1;
+
+  container.innerHTML = '';
+  categories.forEach((cat) => {
+    const count = adminRecords.filter((r) => r[field] === cat).length;
+    const pct = Math.round((count / total) * 100);
+
+    const item = document.createElement('div');
+    item.className = 'admin-bar-item';
+    item.innerHTML = `
+      <div class="admin-bar-head">
+        <span>${cat}</span>
+        <strong>${count} (${adminRecords.length ? pct : 0}%)</strong>
+      </div>
+      <div class="admin-bar-track">
+        <div class="admin-bar-fill" style="width: ${adminRecords.length ? pct : 0}%"></div>
+      </div>
+    `;
+    container.appendChild(item);
+  });
+}
+
+function formatShortTime(ts) {
+  if (!ts) return '-';
+  if (ts.includes('T')) {
+    return ts.replace('T', ' ').slice(0, 16);
+  }
+  return ts;
+}
+
+function syncAdminLanguage() {
+  const dict = (TRANSLATIONS[currentLang] || TRANSLATIONS.th).admin;
+  const searchInput = document.getElementById('adminSearchInput');
+  if (searchInput) {
+    searchInput.placeholder = dict.searchPlaceholder;
+  }
+  if (sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true') {
+    renderAdminReport();
   }
 }
