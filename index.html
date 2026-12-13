@@ -703,6 +703,76 @@ themeToggle.addEventListener('click', () => {
     </div>
   </footer>
 
+  <!-- Offline Course Chatbot Widget (Bottom-Right) -->
+  <div class="chatbot-wrapper" id="chatbotWrapper">
+    <section
+      class="chatbot-panel"
+      id="chatbotPanel"
+      aria-label="ผู้ช่วยถาม-ตอบรายวิชาแบบออฟไลน์"
+      aria-hidden="true"
+    >
+      <header class="chatbot-header">
+        <div class="chatbot-title-group">
+          <span class="chatbot-avatar" aria-hidden="true">🤖</span>
+          <div>
+            <h2 class="chatbot-name" data-i18n="chat.title">ผู้ช่วยรายวิชา AI Vibe Code</h2>
+            <p class="chatbot-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span data-i18n="chat.status">โหมดออฟไลน์ • ตอบจากข้อมูลในเว็บเท่านั้น</span>
+            </p>
+          </div>
+        </div>
+        <div class="chatbot-header-actions">
+          <button
+            type="button"
+            class="chat-icon-btn"
+            id="chatClearBtn"
+            title="ล้างบทสนทนา"
+            aria-label="ล้างบทสนทนา"
+          >↺</button>
+          <button
+            type="button"
+            class="chat-icon-btn"
+            id="chatCloseBtn"
+            title="ปิดหน้าต่างแชท"
+            aria-label="ปิดหน้าต่างแชท"
+          >✕</button>
+        </div>
+      </header>
+
+      <div class="chatbot-messages" id="chatMessages" role="log" aria-live="polite"></div>
+
+      <div class="chatbot-suggestions" id="chatSuggestions" aria-label="คำถามแนะนำ"></div>
+
+      <form class="chatbot-form" id="chatForm" autocomplete="off">
+        <input
+          type="text"
+          id="chatInput"
+          class="chatbot-input"
+          placeholder="พิมพ์คำถามเกี่ยวกับรายวิชา..."
+          aria-label="พิมพ์คำถามเกี่ยวกับรายวิชา"
+          required
+        />
+        <button type="submit" class="chatbot-send-btn" id="chatSendBtn" aria-label="ส่งคำถาม">
+          ➤
+        </button>
+      </form>
+    </section>
+
+    <button
+      type="button"
+      class="chatbot-fab"
+      id="chatbotFab"
+      aria-expanded="false"
+      aria-controls="chatbotPanel"
+      aria-label="เปิดแชทบอทถาม-ตอบรายวิชา"
+      title="ถาม-ตอบเกี่ยวกับรายวิชา (Offline)"
+    >
+      <span class="fab-icon" aria-hidden="true">💬</span>
+      <span class="fab-label" data-i18n="chat.fabLabel">ถาม-ตอบ</span>
+    </button>
+  </div>
+
   <script src="script.js"></script>
 </body>
 </html>

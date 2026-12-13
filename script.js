@@ -156,6 +156,24 @@ const TRANSLATIONS = {
     footer: {
       copy: '© 2026 รายวิชา AI Vibe Code • สร้างด้วย HTML5, CSS3 และ JavaScript',
       top: 'กลับขึ้นด้านบน ↑'
+    },
+    chat: {
+      title: 'ผู้ช่วยรายวิชา AI Vibe Code',
+      status: 'โหมดออฟไลน์ • ตอบจากข้อมูลในเว็บเท่านั้น',
+      fabLabel: 'ถาม-ตอบ',
+      placeholder: 'พิมพ์คำถามเกี่ยวกับรายวิชา...',
+      clearTitle: 'ล้างบทสนทนา',
+      closeTitle: 'ปิดหน้าต่างแชท',
+      welcome: 'สวัสดีครับ! ผมคือผู้ช่วยถาม-ตอบแบบออฟไลน์ของรายวิชา AI Vibe Code\nถามข้อมูลเกี่ยวกับเนื้อหา 6 โมดูล, เครื่องมือ, ตัวอย่างผลงาน, เกณฑ์การประเมินผล หรือ FAQ ในเว็บไซต์นี้ได้เลยครับ',
+      fallback: 'ขออภัยครับ ผมสามารถตอบได้เฉพาะข้อมูลที่มีอยู่ในเว็บไซต์รายวิชา AI Vibe Code เท่านั้น\n\nลองถามเกี่ยวกับ:\n• AI Vibe Code คืออะไร / เหมาะกับใคร\n• โครงสร้างบทเรียนทั้ง 6 โมดูล\n• เครื่องมือที่ใช้เรียนและตัวอย่างผลงาน\n• เกณฑ์การประเมินผลและข้อมูลรายวิชา\n• คำถามที่พบบ่อย (FAQ)',
+      gotoPrefix: 'ไปยังส่วนที่เกี่ยวข้อง →',
+      suggestions: [
+        'AI Vibe Code คืออะไร?',
+        'มีกี่โมดูล เรียนอะไรบ้าง?',
+        'เกณฑ์การให้คะแนน?',
+        'ไม่มีพื้นฐานเรียนได้ไหม?',
+        'ใช้เครื่องมืออะไรบ้าง?'
+      ]
     }
   },
   en: {
@@ -311,6 +329,24 @@ Workflow:
     footer: {
       copy: '© 2026 AI Vibe Code Course • Built with HTML5, CSS3 & JavaScript',
       top: 'Back to top ↑'
+    },
+    chat: {
+      title: 'AI Vibe Code Assistant',
+      status: 'Offline • Website content only',
+      fabLabel: 'Q&A Bot',
+      placeholder: 'Ask about this course...',
+      clearTitle: 'Clear chat',
+      closeTitle: 'Close chat',
+      welcome: 'Hi! I am the offline Q&A assistant for the AI Vibe Code course.\nAsk me anything covered on this website: the 6 modules, tools, sample projects, grading, or FAQ!',
+      fallback: 'Sorry, I can only answer questions based strictly on the information in the AI Vibe Code course website.\n\nTry asking about:\n• What AI Vibe Code is & who it is for\n• The 6 course modules (Syllabus)\n• Tools, Tech Stack & Sample Projects\n• Grading breakdown & course details\n• Frequently Asked Questions (FAQ)',
+      gotoPrefix: 'Jump to section →',
+      suggestions: [
+        'What is AI Vibe Code?',
+        'What are the 6 modules?',
+        'How is grading split?',
+        'Can beginners join?',
+        'What tools are used?'
+      ]
     }
   }
 };
@@ -383,6 +419,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCopyButtons();
   initScrollReveal();
   initActiveNavHighlight();
+  initOfflineChatbot();
 
   applyFontSize(currentFontSize);
   applyLanguage(currentLang);
@@ -524,11 +561,12 @@ function applyLanguage(lang) {
     }
   });
 
-  // Sync dynamic UI text (theme label, font tooltips, syllabus toggle-all button, hero demo card)
+  // Sync dynamic UI text (theme label, font tooltips, syllabus toggle-all button, hero demo card, chatbot)
   applyTheme(currentTheme);
   updateFontSizeTooltips(lang);
   updateSyllabusToggleLabel();
   renderHeroDemo();
+  syncChatbotLanguage();
 }
 
 /* 3. Mobile Navigation Drawer */
@@ -715,4 +753,289 @@ function initActiveNavHighlight() {
   );
 
   sections.forEach((sec) => observer.observe(sec));
+}
+
+/* ==========================================================================
+   10. Offline Website-Only Q&A Chatbot
+   ========================================================================== */
+const CHAT_KNOWLEDGE = [
+  {
+    id: 'greeting',
+    keywords: ['สวัสดี', 'หวัดดี', 'ดีครับ', 'ดีค่ะ', 'hello', 'hi', 'hey'],
+    th: 'สวัสดีครับ! ยินดีต้อนรับสู่รายวิชา AI Vibe Code มีคำถามเกี่ยวกับเนื้อหา โมดูล เครื่องมือ หรือการประเมินผล ถามได้เลยครับ',
+    en: 'Hello! Welcome to the AI Vibe Code course. Feel free to ask about the syllabus, tools, projects, grading, or FAQ!'
+  },
+  {
+    id: 'thanks',
+    keywords: ['ขอบคุณ', 'ขอบใจ', 'thanks', 'thank you', 'thx'],
+    th: 'ยินดีครับ! หากมีคำถามเพิ่มเติมเกี่ยวกับรายวิชา AI Vibe Code ถามได้ตลอดเลยครับ',
+    en: 'You are welcome! Ask anytime if you have more questions about the AI Vibe Code course.'
+  },
+  {
+    id: 'overview',
+    section: '#overview',
+    keywords: ['คืออะไร', 'เกี่ยวกับวิชา', 'vibe coding', 'vibe code', 'ภาพรวม', 'จุดเด่น', 'what is', 'about', 'overview'],
+    th: 'AI Vibe Code คือรายวิชาพัฒนาซอฟต์แวร์ยุคใหม่ที่ผสานความคิดสร้างสรรค์ของมนุษย์เข้ากับพลัง AI เน้นลงมือทำจริง 100% ตั้งแต่การออกแบบ Prompt & Context, การอ่านและแก้บั๊กโค้ด จนถึงการ Deploy เว็บขึ้นออนไลน์จริง',
+    en: 'AI Vibe Code is a modern AI-assisted software development course combining human creativity with AI speed. It is 100% hands-on—covering structured prompting, reading and debugging code, and deploying a live web project.'
+  },
+  {
+    id: 'outcomes',
+    section: '#overview',
+    keywords: ['ผลลัพธ์', 'เรียนจบแล้วได้อะไร', 'ได้อะไร', 'learning outcome', 'outcome', 'walk away', 'benefit'],
+    th: 'หลังเรียนจบคุณจะได้รับ:\n1. ความเข้าใจหลักการและจริยธรรมการพัฒนาซอฟต์แวร์ร่วมกับ AI\n2. ทักษะเขียน Prompt & จัดการ Context สร้างเว็บด้วย HTML/CSS/JS\n3. ทักษะตรวจสอบ แก้บั๊ก (Debugging) และดูแลความปลอดภัยโค้ด\n4. เว็บไซต์โปรเจกต์จบที่ Deploy ออนไลน์จริงสำหรับใส่ Portfolio',
+    en: 'Upon completion, you will gain:\n1. Principles and ethics of AI-assisted software development\n2. Prompt & Context Engineering skills for HTML/CSS/JS\n3. Debugging, testing, and code safety practices\n4. A live deployed capstone web app ready for your portfolio'
+  },
+  {
+    id: 'audience',
+    section: '#overview',
+    keywords: ['เหมาะกับใคร', 'ใครเรียนได้', 'กลุ่มเป้าหมาย', 'ไม่มีพื้นฐาน', 'พื้นฐาน', 'non-coder', 'beginner', 'who is'],
+    th: 'รายวิชานี้เหมาะกับ 3 กลุ่มหลัก และผู้ที่ไม่มีพื้นฐานเขียนโค้ดก็เรียนได้ครับ:\n• ผู้เริ่มต้น (Non-Coder) ที่มีไอเดียอยากสร้างเว็บ\n• นักศึกษาและสายครีเอทีฟที่อยากทำ Prototype/Portfolio ไวขึ้น\n• นักพัฒนาที่ต้องการอัปสปีดด้วย AI Coding Assistants',
+    en: 'Yes, beginners with no prior coding experience can join! This course is designed for:\n• Non-coders with ideas to build\n• Students & creators building prototypes or portfolios\n• Developers leveling up their workflow with AI coding assistants'
+  },
+  {
+    id: 'module1',
+    section: '#syllabus',
+    keywords: ['module 1', 'module 01', 'โมดูล 1', 'โมดูลที่ 1', 'บทที่ 1', 'mindset'],
+    th: 'Module 01: รู้จัก AI Vibe Coding & Mindset ยุคใหม่ — ปูพื้นฐานแนวคิด Vibe Coding, Human-in-the-Loop, โครงสร้างเว็บไซต์เบื้องต้น และ Workshop สร้างหน้าเว็บแรกใน 15 นาที',
+    en: 'Module 01: Introduction to AI Vibe Coding & Modern Mindset — Covers Vibe Coding fundamentals, Human-in-the-Loop, web basics, and a 15-minute first webpage workshop.'
+  },
+  {
+    id: 'module2',
+    section: '#syllabus',
+    keywords: ['module 2', 'module 02', 'โมดูล 2', 'โมดูลที่ 2', 'บทที่ 2', 'workspace', 'ติดตั้ง'],
+    th: 'Module 02: เครื่องมือ AI สำหรับการพัฒนาซอฟต์แวร์ — เปรียบเทียบ AI Code Editors, Agents, LLM Assistants, Browser DevTools และการจัดระเบียบไฟล์โปรเจกต์',
+    en: 'Module 02: AI Tools & Developer Workspace Setup — Compares AI code editors, agents, LLM assistants, Browser DevTools, and project file organization.'
+  },
+  {
+    id: 'module3',
+    section: '#syllabus',
+    keywords: ['module 3', 'module 03', 'โมดูล 3', 'โมดูลที่ 3', 'บทที่ 3', 'context engineering', 'spec-driven'],
+    th: 'Module 03: Prompting & Context Engineering สำหรับงานโค้ด — สอน Spec-Driven Prompting, Iterative Refinement, การแตกงาน (Task Decomposition) และการอธิบาย UI/UX ให้ AI',
+    en: 'Module 03: Prompting & Context Engineering for Code — Covers Spec-Driven Prompting, iterative refinement, task decomposition, and clear UI/UX descriptions.'
+  },
+  {
+    id: 'module4',
+    section: '#syllabus',
+    keywords: ['module 4', 'module 04', 'โมดูล 4', 'โมดูลที่ 4', 'บทที่ 4', 'localstorage', 'responsive'],
+    th: 'Module 04: สร้าง Web App แบบโต้ตอบได้ (HTML / CSS / JS) — ลงมือทำ Responsive Layout, DOM & Events, LocalStorage และ Workshop สร้างแอปจัดการงาน / Quiz App',
+    en: 'Module 04: Building Interactive Web Apps (HTML / CSS / JS) — Covers responsive layouts, DOM & events, LocalStorage state, and building a Task Tracker or Quiz App.'
+  },
+  {
+    id: 'module5',
+    section: '#syllabus',
+    keywords: ['module 5', 'module 05', 'โมดูล 5', 'โมดูลที่ 5', 'บทที่ 5', 'debug', 'ดีบัก', 'แก้บั๊ก', 'ปลอดภัย', 'safety', 'security'],
+    th: 'Module 05: Debugging, Testing & Code Safety — วิธีอ่าน Error จาก Console, การจัดการ Edge Cases, พื้นฐานความปลอดภัยเว็บ และ Code Review Checklist',
+    en: 'Module 05: Debugging, Testing & Code Safety — Teaches Console debugging, handling edge cases, web security basics, and a code review checklist.'
+  },
+  {
+    id: 'module6',
+    section: '#syllabus',
+    keywords: ['module 6', 'module 06', 'โมดูล 6', 'โมดูลที่ 6', 'บทที่ 6', 'capstone', 'deploy', 'ขึ้นออนไลน์'],
+    th: 'Module 06: Capstone Project & การ Deploy ขึ้นออนไลน์จริง — สอน Git & GitHub พื้นฐาน, การเผยแพร่เว็บผ่าน GitHub Pages / Cloudflare Pages และ Demo Day นำเสนอผลงาน',
+    en: 'Module 06: Capstone Project & Live Deployment — Covers Git & GitHub essentials, static site deployment (GitHub Pages / Cloudflare Pages), and final Demo Day pitching.'
+  },
+  {
+    id: 'syllabus',
+    section: '#syllabus',
+    keywords: ['กี่โมดูล', 'เนื้อหา', 'แผนการสอน', 'บทเรียน', 'เรียนอะไร', 'syllabus', 'module', 'curriculum'],
+    th: 'รายวิชาแบ่งออกเป็น 6 โมดูลหลักครับ:\n1. รู้จัก AI Vibe Coding & Mindset ยุคใหม่\n2. เครื่องมือ AI สำหรับการพัฒนาซอฟต์แวร์\n3. Prompting & Context Engineering สำหรับงานโค้ด\n4. สร้าง Web App แบบโต้ตอบได้ (HTML/CSS/JS)\n5. Debugging, Testing & Code Safety\n6. Capstone Project & การ Deploy ขึ้นออนไลน์จริง',
+    en: 'The course has 6 core modules:\n1. AI Vibe Coding & Modern Mindset\n2. AI Tools & Developer Workspace Setup\n3. Prompting & Context Engineering for Code\n4. Building Interactive Web Apps (HTML/CSS/JS)\n5. Debugging, Testing & Code Safety\n6. Capstone Project & Live Deployment'
+  },
+  {
+    id: 'promptLab',
+    section: '#prompt-lab',
+    keywords: ['prompt', 'พร้อมท์', 'เทคนิค', 'สั่งงาน', 'plan first', 'iterate', 'ตัวอย่างโค้ด'],
+    th: 'หลักการเขียน Prompt ที่ดีในรายวิชานี้มี 3 ข้อหลัก:\n1. ระบุบริบท บทบาท และเป้าหมายให้ชัด\n2. วางแผนก่อนสร้าง (Plan First)\n3. ค่อยๆ ปรับปรุงทีละส่วน (Iterate)\nคุณสามารถดูตัวอย่าง Structured Prompt และกดคัดลอกได้ในส่วน "ตัวอย่าง Vibe" บนหน้าเว็บครับ',
+    en: 'Three core prompting techniques taught in this course:\n1. Define clear role, goal & context\n2. Plan before building (Plan First)\n3. Iterate step by step\nCheck out the Interactive Demo section on this page to copy a sample structured prompt.'
+  },
+  {
+    id: 'tools',
+    section: '#tools',
+    keywords: ['เครื่องมือ', 'ซอฟต์แวร์', 'อุปกรณ์', 'โน้ตบุ๊ก', 'tech stack', 'tool', 'equipment', 'laptop', 'github', 'cloudflare'],
+    th: 'เครื่องมือและอุปกรณ์ที่ใช้ในรายวิชา:\n• อุปกรณ์: โน้ตบุ๊ก Windows/macOS ที่ต่ออินเทอร์เน็ตได้ พร้อมเบราว์เซอร์ (Chrome/Edge)\n• เทคโนโลยี: HTML5 / CSS3 / JavaScript\n• ผู้ช่วย AI: AI Coding Agents & AI IDE\n• จัดเก็บและเผยแพร่: Git, GitHub Pages และ Cloudflare Pages',
+    en: 'Tools & equipment used in this course:\n• Equipment: Windows or macOS laptop with internet and Chrome/Edge browser\n• Core Web: HTML5 / CSS3 / JavaScript\n• AI Partner: AI Coding Agents & AI IDEs\n• Hosting: Git, GitHub Pages & Cloudflare Pages'
+  },
+  {
+    id: 'projects',
+    section: '#projects',
+    keywords: ['ผลงาน', 'โปรเจกต์', 'ตัวอย่างงาน', 'portfolio', 'pomodoro', 'quiz', 'flashcard', 'project', 'showcase'],
+    th: 'ตัวอย่างผลงานที่ผู้เรียนสามารถสร้างได้ในรายวิชานี้ เช่น:\n1. Interactive Personal Portfolio (เว็บแนะนำตัวพร้อมโหมดกลางวัน/กลางคืน)\n2. Smart Study & Task Tracker (ตารางอ่านหนังสือ + จับเวลา Pomodoro)\n3. Interactive Quiz & Flashcards (แอปทบทวนบทเรียนแบบโต้ตอบ)',
+    en: 'Sample student projects you can build in this course:\n1. Interactive Personal Portfolio\n2. Smart Study & Task Tracker (with Pomodoro timer & LocalStorage)\n3. Interactive Quiz & Flashcards learning app'
+  },
+  {
+    id: 'assessment',
+    section: '#assessment',
+    keywords: ['คะแนน', 'ประเมินผล', 'เกรด', 'สอบ', 'สัดส่วน', 'ผู้สอน', 'อาจารย์', 'ตารางเรียน', 'ติดต่อ', 'assessment', 'grade', 'grading', 'instructor', 'schedule', 'contact'],
+    th: 'เกณฑ์การประเมินผล (รวม 100%):\n• การเข้าเรียนและการมีส่วนร่วม: 10%\n• Workshop & แบบฝึกหัดประจำโมดูล: 40%\n• Capstone Project (โปรเจกต์จบ & นำเสนอ): 50%\n\nรูปแบบการเรียนเป็นบรรยาย + ปฏิบัติการ (Workshop-Based) ส่วนชื่อผู้สอน ตารางเรียน และช่องทางติดต่อสามารถดูได้ที่ส่วน "การประเมินผลและข้อมูลรายวิชา" ครับ',
+    en: 'Grading Breakdown (100% total):\n• Attendance & Participation: 10%\n• Weekly Workshops & Module Exercises: 40%\n• Capstone Project & Final Demo: 50%\n\nFormat: Lecture + Hands-on Workshop. Instructor, schedule, and contact details are listed in the Assessment & Info section.'
+  },
+  {
+    id: 'siteFeatures',
+    keywords: ['กลางวัน', 'กลางคืน', 'ภาษา', 'ตัวอักษร', 'ขนาด', 'โหมด', 'dark', 'light', 'font', 'language'],
+    th: 'เว็บไซต์นี้รองรับการปรับแต่งบนแถบเมนูด้านบนครบ 3 อย่าง:\n• ปรับขนาดตัวอักษร (A- / A / A+ ได้ 4 ระดับ)\n• สลับภาษาไทย / อังกฤษ (TH | EN)\n• สลับโหมดกลางวัน / กลางคืน (Day / Night)\nโดยทุกการตั้งค่าจะถูกบันทึกไว้อัตโนมัติในเบราว์เซอร์ครับ',
+    en: 'This website includes 3 quick controls in the top navbar:\n• Font size adjustment (A- / A / A+ across 4 levels)\n• Language switcher (TH | EN)\n• Day / Night theme toggle\nAll preferences are saved automatically in your browser.'
+  }
+];
+
+function initOfflineChatbot() {
+  const fab = document.getElementById('chatbotFab');
+  const panel = document.getElementById('chatbotPanel');
+  const closeBtn = document.getElementById('chatCloseBtn');
+  const clearBtn = document.getElementById('chatClearBtn');
+  const form = document.getElementById('chatForm');
+  const input = document.getElementById('chatInput');
+
+  if (!fab || !panel || !form || !input) return;
+
+  const setOpen = (open) => {
+    panel.classList.toggle('is-open', open);
+    panel.setAttribute('aria-hidden', String(!open));
+    fab.setAttribute('aria-expanded', String(open));
+    if (open) {
+      setTimeout(() => input.focus(), 180);
+    }
+  };
+
+  fab.addEventListener('click', () => {
+    const isOpen = panel.classList.contains('is-open');
+    setOpen(!isOpen);
+  });
+
+  closeBtn?.addEventListener('click', () => setOpen(false));
+
+  clearBtn?.addEventListener('click', () => {
+    resetChatMessages();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && panel.classList.contains('is-open')) {
+      setOpen(false);
+    }
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const query = input.value.trim();
+    if (!query) return;
+    handleUserQuestion(query);
+    input.value = '';
+  });
+
+  resetChatMessages();
+}
+
+function syncChatbotLanguage() {
+  const dict = (TRANSLATIONS[currentLang] || TRANSLATIONS.th).chat;
+  const input = document.getElementById('chatInput');
+  const clearBtn = document.getElementById('chatClearBtn');
+  const closeBtn = document.getElementById('chatCloseBtn');
+  const messagesEl = document.getElementById('chatMessages');
+
+  if (input) {
+    input.placeholder = dict.placeholder;
+    input.setAttribute('aria-label', dict.placeholder);
+  }
+  if (clearBtn) {
+    clearBtn.title = dict.clearTitle;
+    clearBtn.setAttribute('aria-label', dict.clearTitle);
+  }
+  if (closeBtn) {
+    closeBtn.title = dict.closeTitle;
+    closeBtn.setAttribute('aria-label', dict.closeTitle);
+  }
+
+  renderChatSuggestions();
+
+  // If only the welcome message is currently shown, update it to match the selected language
+  if (messagesEl && messagesEl.children.length === 1 && messagesEl.firstElementChild?.dataset.welcome === 'true') {
+    messagesEl.firstElementChild.textContent = dict.welcome;
+  }
+}
+
+function resetChatMessages() {
+  const messagesEl = document.getElementById('chatMessages');
+  if (!messagesEl) return;
+  const dict = (TRANSLATIONS[currentLang] || TRANSLATIONS.th).chat;
+  messagesEl.innerHTML = '';
+
+  const welcomeEl = document.createElement('div');
+  welcomeEl.className = 'chat-msg bot';
+  welcomeEl.dataset.welcome = 'true';
+  welcomeEl.textContent = dict.welcome;
+  messagesEl.appendChild(welcomeEl);
+}
+
+function renderChatSuggestions() {
+  const container = document.getElementById('chatSuggestions');
+  if (!container) return;
+  const dict = (TRANSLATIONS[currentLang] || TRANSLATIONS.th).chat;
+
+  container.innerHTML = '';
+  dict.suggestions.forEach((question) => {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'chat-chip';
+    chip.textContent = question;
+    chip.addEventListener('click', () => handleUserQuestion(question));
+    container.appendChild(chip);
+  });
+}
+
+function handleUserQuestion(query) {
+  appendChatMessage('user', query);
+  const answer = findOfflineAnswer(query, currentLang);
+  appendChatMessage('bot', answer.text, answer.section);
+}
+
+function appendChatMessage(role, text, sectionHref) {
+  const messagesEl = document.getElementById('chatMessages');
+  if (!messagesEl) return;
+
+  const msgEl = document.createElement('div');
+  msgEl.className = `chat-msg ${role}`;
+  msgEl.textContent = text;
+
+  if (role === 'bot' && sectionHref) {
+    const dict = (TRANSLATIONS[currentLang] || TRANSLATIONS.th).chat;
+    const br = document.createElement('br');
+    const link = document.createElement('a');
+    link.href = sectionHref;
+    link.className = 'chat-section-link';
+    link.textContent = dict.gotoPrefix;
+    msgEl.appendChild(br);
+    msgEl.appendChild(link);
+  }
+
+  messagesEl.appendChild(msgEl);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+
+function findOfflineAnswer(rawQuery, lang) {
+  const query = rawQuery.toLowerCase().trim();
+  let bestEntry = null;
+  let bestScore = 0;
+
+  for (const entry of CHAT_KNOWLEDGE) {
+    let score = 0;
+    for (const kw of entry.keywords) {
+      if (query.includes(kw.toLowerCase())) {
+        // Longer, more specific keyword matches get higher weight
+        score += kw.length >= 6 ? 3 : 2;
+      }
+    }
+    if (score > bestScore) {
+      bestScore = score;
+      bestEntry = entry;
+    }
+  }
+
+  if (bestEntry && bestScore > 0) {
+    return {
+      text: bestEntry[lang] || bestEntry.th,
+      section: bestEntry.section || null
+    };
+  }
+
+  const dict = (TRANSLATIONS[lang] || TRANSLATIONS.th).chat;
+  return { text: dict.fallback, section: null };
 }
