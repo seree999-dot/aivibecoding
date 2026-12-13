@@ -271,7 +271,24 @@ const TRANSLATIONS = {
       emptyTable: 'ยังไม่มีข้อมูลนักศึกษาที่ตรงกับเงื่อนไข',
       loadingSheet: 'กำลังดึงข้อมูลล่าสุดจาก Google Sheet...',
       loadedSheet: 'ดึงข้อมูลจาก Google Sheet เรียบร้อยแล้ว ✓',
-      loadedFallback: 'แสดงข้อมูลที่บันทึกไว้ในเครื่อง (หากต้องการดึงรายชื่อจาก Sheet ให้อัปเดต Deploy Code.gs เวอร์ชันล่าสุด)'
+      loadedFallback: 'แสดงข้อมูลที่บันทึกไว้ในเครื่อง (หากต้องการดึงรายชื่อจาก Sheet ให้อัปเดต Deploy Code.gs เวอร์ชันล่าสุด)',
+      tabStudents: '📋 รายงานนักศึกษา',
+      tabLogs: '📜 บันทึกกิจกรรม (Logfile)',
+      logAllActions: 'ทุกกิจกรรม',
+      logSearchPlaceholder: 'ค้นหากิจกรรม, เป้าหมาย, รายละเอียด...',
+      downloadLog: '📄 ดาวน์โหลด .LOG',
+      downloadLogCsv: '📥 ดาวน์โหลด .CSV',
+      syncLogsSheet: '☁️ ซิงก์ลง Sheet',
+      clearLogs: '🗑️ ล้าง Log',
+      logColAction: 'กิจกรรม',
+      logColTarget: 'เป้าหมาย',
+      logColDetail: 'รายละเอียด',
+      logColEnv: 'สภาพแวดล้อม',
+      logEmpty: 'ยังไม่มีบันทึกกิจกรรมที่ตรงกับเงื่อนไข',
+      logSummaryTpl: 'บันทึกกิจกรรมทั้งหมด {total} รายการ (รอซิงก์ {pending} รายการ)',
+      logSyncSuccess: 'ซิงก์บันทึกกิจกรรมขึ้น Google Sheet (แท็บ ActivityLogs) เรียบร้อยแล้ว ✓',
+      logSyncNone: 'ไม่มีรายการกิจกรรมค้างซิงก์',
+      logCleared: 'ล้างบันทึกกิจกรรมในเครื่องเรียบร้อยแล้ว'
     },
     chat: {
       title: 'ผู้ช่วยรายวิชา AI Vibe Code',
@@ -562,7 +579,24 @@ Workflow:
       emptyTable: 'No student records match the current filter.',
       loadingSheet: 'Fetching latest records from Google Sheet...',
       loadedSheet: 'Loaded latest records from Google Sheet ✓',
-      loadedFallback: 'Showing local device records (re-deploy latest Code.gs to fetch full Sheet roster).'
+      loadedFallback: 'Showing local device records (re-deploy latest Code.gs to fetch full Sheet roster).',
+      tabStudents: '📋 Student Report',
+      tabLogs: '📜 Activity Logfile',
+      logAllActions: 'All Actions',
+      logSearchPlaceholder: 'Search action, target, detail...',
+      downloadLog: '📄 Download .LOG',
+      downloadLogCsv: '📥 Download .CSV',
+      syncLogsSheet: '☁️ Sync to Sheet',
+      clearLogs: '🗑️ Clear Logs',
+      logColAction: 'Action',
+      logColTarget: 'Target',
+      logColDetail: 'Detail',
+      logColEnv: 'Context',
+      logEmpty: 'No activity logs match the current filter.',
+      logSummaryTpl: 'Total {total} logged events ({pending} pending sync)',
+      logSyncSuccess: 'Activity logs synced to Google Sheet (ActivityLogs tab) ✓',
+      logSyncNone: 'No pending activity logs to sync.',
+      logCleared: 'Local activity logs cleared.'
     },
     chat: {
       title: 'AI Vibe Code Assistant',
@@ -659,6 +693,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initStudentRegistration();
   initAdminReport();
   initCourseQuiz();
+  initActivityLogger();
 
   applyFontSize(currentFontSize);
   applyLanguage(currentLang);
@@ -1967,6 +2002,7 @@ function syncAdminLanguage() {
   }
   if (sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true') {
     renderAdminReport();
+    renderAdminLogs();
   }
 }
 
@@ -2549,4 +2585,311 @@ function syncQuizLanguage() {
   } else if (quizState.mode === 'result') {
     renderQuizResult();
   }
+}
+
+/* ==========================================================================
+   14. Comprehensive Website Activity Logger (Logfile + Google Sheet Batch Sync)
+   ========================================================================== */
+const ACTIVITY_STORAGE_KEY = 'ai-vibe-activity-logs';
+const ACTIVITY_MAX_ENTRIES = 500;
+const ACTIVITY_SESSION_ID = 'SES-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+
+function loadActivityLogs() {
+  try {
+    const raw = localStorage.getItem(ACTIVITY_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveActivityLogs(logs) {
+  try {
+    const trimmed = logs.slice(-ACTIVITY_MAX_ENTRIES);
+    localStorage.setItem(ACTIVITY_STORAGE_KEY, JSON.stringify(trimmed));
+  } catch {
+    // ignore quota errors
+  }
+}
+
+function logActivity(action, target, detail = '') {
+  const entry = {
+    timestamp: new Date().toISOString(),
+    sessionId: ACTIVITY_SESSION_ID,
+    action: String(action || 'event'),
+    target: String(target || ''),
+    detail: String(detail || '').slice(0, 180),
+    language: currentLang,
+    theme: currentTheme,
+    fontSize: currentFontSize,
+    synced: false
+  };
+
+  const logs = loadActivityLogs();
+  logs.push(entry);
+  saveActivityLogs(logs);
+
+  // อัปเดตตาราง Log แบบเรียลไทม์หากเปิดหน้าต่าง Admin อยู่
+  const logsPanel = document.getElementById('adminLogsPanel');
+  if (logsPanel && logsPanel.classList.contains('is-active')) {
+    renderAdminLogs();
+  }
+}
+
+function initActivityLogger() {
+  // บันทึกการเปิดหน้าเว็บ
+  logActivity('page_view', window.location.pathname || 'index.html', window.location.hash || '#hero');
+
+  // ดักจับทุกการคลิกเลือกบนเว็บไซต์แบบรวมศูนย์ (Event Delegation)
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('button, a');
+    if (!el) return;
+
+    if (el.id === 'themeToggle') {
+      logActivity('theme_change', 'themeToggle', `switched to ${currentTheme}`);
+    } else if (el.classList.contains('lang-btn')) {
+      logActivity('lang_change', 'langSwitch', `selected ${el.dataset.lang || currentLang}`);
+    } else if (el.id === 'fontDecrease' || el.id === 'fontReset' || el.id === 'fontIncrease') {
+      logActivity('font_size_change', el.id, `size=${currentFontSize}`);
+    } else if (el.classList.contains('nav-link') || el.classList.contains('back-to-top') || el.classList.contains('nav-cta')) {
+      logActivity('nav_click', el.getAttribute('href') || el.textContent.trim(), el.textContent.trim());
+    } else if (el.id === 'cycleDemoBtn') {
+      logActivity('hero_demo_cycle', 'cycleDemoBtn', `demoIndex=${heroDemoIndex}`);
+    } else if (el.classList.contains('accordion-trigger')) {
+      const parentId = el.closest('.accordion')?.id || 'accordion';
+      const label = el.textContent.replace(/\s+/g, ' ').trim();
+      logActivity(parentId === 'faqAccordion' ? 'faq_toggle' : 'syllabus_toggle', parentId, label);
+    } else if (el.id === 'toggleAllSyllabus') {
+      logActivity('syllabus_toggle_all', 'syllabusAccordion', el.textContent.trim());
+    } else if (el.classList.contains('lab-tab') && el.dataset.tab) {
+      logActivity('prompt_lab_tab', el.dataset.tab, el.textContent.trim());
+    } else if (el.classList.contains('copy-btn') && el.dataset.copyTarget) {
+      logActivity('copy_click', el.dataset.copyTarget, el.textContent.trim());
+    } else if (el.hasAttribute('download')) {
+      logActivity('qr_download', el.getAttribute('download') || 'file', el.getAttribute('href') || '');
+    } else if (el.id === 'startQuizBtn') {
+      logActivity('quiz_start', 'quiz', 'started 10-question quiz');
+    } else if (el.classList.contains('quiz-option-btn')) {
+      logActivity('quiz_answer', `Q${quizState.currentIndex + 1}`, el.textContent.replace(/\s+/g, ' ').trim());
+    } else if (el.id === 'quizSubmitBtn') {
+      logActivity('quiz_submit', 'quiz', `answered=${quizState.answers.filter((a) => a !== null).length}/10`);
+    } else if (el.id === 'quizRetakeBtn') {
+      logActivity('quiz_retake', 'quiz', 'retake quiz');
+    } else if (el.id === 'exportCsvBtn') {
+      logActivity('student_csv_export', 'register', 'exported students CSV');
+    } else if (el.id === 'syncPendingBtn') {
+      logActivity('student_sync', 'register', 'manual sync clicked');
+    } else if (el.id === 'chatbotFab') {
+      logActivity('chatbot_toggle', 'chatbotFab', el.getAttribute('aria-expanded') === 'true' ? 'open' : 'close');
+    } else if (el.classList.contains('chat-chip')) {
+      logActivity('chatbot_chip_click', 'chatbot', el.textContent.trim());
+    } else if (el.id === 'chatExportBtn') {
+      logActivity('chatbot_export', 'chatbot', 'exported chat CSV');
+    } else if (el.id === 'chatClearBtn') {
+      logActivity('chatbot_clear', 'chatbot', 'cleared chat view');
+    } else if (el.id === 'openAdminFromSheetBtn' || el.id === 'openAdminFooterBtn') {
+      logActivity('admin_open', el.id, 'opened admin modal');
+    } else if (el.id === 'adminLogoutBtn') {
+      logActivity('admin_logout', 'admin', 'logged out');
+    } else if (el.id === 'adminRefreshBtn') {
+      logActivity('admin_refresh', 'admin', 'refreshed students from Sheet');
+    } else if (el.id === 'adminExportBtn') {
+      logActivity('admin_export', 'admin', 'exported admin CSV');
+    } else if (el.id === 'adminPrintBtn') {
+      logActivity('admin_print', 'admin', 'printed admin report');
+    }
+  });
+
+  // บันทึกการส่งฟอร์มลงทะเบียนและฟอร์มแชท
+  document.getElementById('studentForm')?.addEventListener('submit', () => {
+    const sid = document.getElementById('studentId')?.value?.trim() || '';
+    logActivity('student_register', 'studentForm', `studentId=${sid}`);
+  });
+
+  document.getElementById('chatForm')?.addEventListener('submit', () => {
+    const q = document.getElementById('chatInput')?.value?.trim() || '';
+    if (q) logActivity('chatbot_ask', 'chatForm', q);
+  });
+
+  // ผูกแท็บและปุ่มจัดการ Logfile ในหน้า Admin
+  initAdminLogsUI();
+}
+
+function initAdminLogsUI() {
+  const adminTabs = document.querySelectorAll('[data-admin-tab]');
+  const adminPanels = document.querySelectorAll('[data-admin-panel]');
+
+  adminTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.getAttribute('data-admin-tab');
+      adminTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      adminPanels.forEach((panel) => {
+        panel.classList.toggle('is-active', panel.getAttribute('data-admin-panel') === target);
+      });
+      if (target === 'logs') {
+        renderAdminLogs();
+      }
+    });
+  });
+
+  document.getElementById('logSearchInput')?.addEventListener('input', renderAdminLogs);
+  document.getElementById('logActionFilter')?.addEventListener('change', renderAdminLogs);
+
+  document.getElementById('downloadLogTxtBtn')?.addEventListener('click', () => {
+    const logs = getFilteredActivityLogs();
+    if (!logs.length) return;
+    const lines = logs.map((l) =>
+      `[${formatShortTime(l.timestamp)}] [${l.sessionId}] ${l.action.toUpperCase()} | target=${l.target} | detail=${l.detail} | env=${l.language}/${l.theme}/${l.fontSize}`
+    );
+    downloadTextFile(lines.join('\n'), 'ai-vibe-code-activity.log', 'text/plain;charset=utf-8;');
+  });
+
+  document.getElementById('downloadLogCsvBtn')?.addEventListener('click', () => {
+    const logs = getFilteredActivityLogs();
+    if (!logs.length) return;
+    const headers = ['Timestamp', 'Session ID', 'Action', 'Target', 'Detail', 'Language', 'Theme', 'Font Size', 'Synced'];
+    const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const rows = [
+      headers.join(','),
+      ...logs.map((l) => [
+        l.timestamp, l.sessionId, l.action, l.target, l.detail,
+        l.language, l.theme, l.fontSize, l.synced ? 'Yes' : 'Pending'
+      ].map(esc).join(','))
+    ];
+    downloadTextFile('\uFEFF' + rows.join('\n'), 'ai-vibe-code-activity-logs.csv', 'text/csv;charset=utf-8;');
+  });
+
+  document.getElementById('syncLogsSheetBtn')?.addEventListener('click', async () => {
+    const dict = (TRANSLATIONS[currentLang] || TRANSLATIONS.th).admin;
+    const statusEl = document.getElementById('adminLogStatus');
+    const endpoint = getAppsScriptUrl();
+    const logs = loadActivityLogs();
+    const pending = logs.filter((l) => !l.synced);
+
+    if (!endpoint || !pending.length) {
+      if (statusEl) {
+        statusEl.textContent = dict.logSyncNone;
+        statusEl.className = 'form-status is-warn';
+      }
+      return;
+    }
+
+    try {
+      await sendRecordToGoogleSheet(endpoint, { type: 'activity_batch', logs: pending });
+      logs.forEach((l) => { l.synced = true; });
+      saveActivityLogs(logs);
+      renderAdminLogs();
+      if (statusEl) {
+        statusEl.textContent = dict.logSyncSuccess;
+        statusEl.className = 'form-status is-success';
+      }
+    } catch {
+      if (statusEl) {
+        statusEl.textContent = dict.loadedFallback;
+        statusEl.className = 'form-status is-warn';
+      }
+    }
+  });
+
+  document.getElementById('clearLogsBtn')?.addEventListener('click', () => {
+    const dict = (TRANSLATIONS[currentLang] || TRANSLATIONS.th).admin;
+    saveActivityLogs([]);
+    renderAdminLogs();
+    const statusEl = document.getElementById('adminLogStatus');
+    if (statusEl) {
+      statusEl.textContent = dict.logCleared;
+      statusEl.className = 'form-status';
+    }
+  });
+}
+
+function getFilteredActivityLogs() {
+  const logs = loadActivityLogs();
+  const q = (document.getElementById('logSearchInput')?.value || '').trim().toLowerCase();
+  const action = document.getElementById('logActionFilter')?.value || 'all';
+
+  return logs.filter((l) => {
+    if (action !== 'all' && l.action !== action) return false;
+    if (!q) return true;
+    return [l.action, l.target, l.detail, l.sessionId].join(' ').toLowerCase().includes(q);
+  }).reverse(); // ล่าสุดอยู่บนสุด
+}
+
+function renderAdminLogs() {
+  const dict = (TRANSLATIONS[currentLang] || TRANSLATIONS.th).admin;
+  const allLogs = loadActivityLogs();
+  const filterSelect = document.getElementById('logActionFilter');
+  const searchInput = document.getElementById('logSearchInput');
+  const statusEl = document.getElementById('adminLogStatus');
+  const tbody = document.getElementById('adminLogsTableBody');
+
+  if (searchInput) searchInput.placeholder = dict.logSearchPlaceholder;
+
+  // เติมตัวเลือกประเภทกิจกรรมอัตโนมัติ
+  if (filterSelect) {
+    const currentVal = filterSelect.value || 'all';
+    const actions = Array.from(new Set(allLogs.map((l) => l.action))).sort();
+    filterSelect.innerHTML = `<option value="all">${dict.logAllActions}</option>`;
+    actions.forEach((act) => {
+      const opt = document.createElement('option');
+      opt.value = act;
+      opt.textContent = act;
+      filterSelect.appendChild(opt);
+    });
+    if (actions.includes(currentVal)) filterSelect.value = currentVal;
+  }
+
+  const pendingCount = allLogs.filter((l) => !l.synced).length;
+  if (statusEl && !statusEl.classList.contains('is-success')) {
+    statusEl.textContent = dict.logSummaryTpl
+      .replace('{total}', String(allLogs.length))
+      .replace('{pending}', String(pendingCount));
+  }
+
+  if (!tbody) return;
+  const filtered = getFilteredActivityLogs();
+  tbody.innerHTML = '';
+
+  if (!filtered.length) {
+    const tr = document.createElement('tr');
+    const td = document.createElement('td');
+    td.colSpan = 6;
+    td.className = 'admin-empty-cell';
+    td.textContent = dict.logEmpty;
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+    return;
+  }
+
+  filtered.forEach((l, idx) => {
+    const tr = document.createElement('tr');
+    const cells = [
+      String(idx + 1),
+      formatShortTime(l.timestamp),
+      l.action,
+      l.target || '-',
+      l.detail || '-',
+      `${l.language}/${l.theme}/${l.fontSize}`
+    ];
+    cells.forEach((text) => {
+      const td = document.createElement('td');
+      td.textContent = text;
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+}
+
+function downloadTextFile(content, filename, mimeType) {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
 }

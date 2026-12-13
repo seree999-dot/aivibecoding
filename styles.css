@@ -2250,6 +2250,24 @@ button {
   display: none;
 }
 
+.admin-view-tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.admin-tab-panel {
+  display: none;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.admin-tab-panel.is-active {
+  display: flex;
+}
+
 .admin-kpi-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

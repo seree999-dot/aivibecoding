@@ -17,6 +17,7 @@ const SPREADSHEET_ID = '1NE5G79bSHJFuCZyMWb7FExFyHM8wU9kUtjermYmSnuI';
 const SHEET_NAME = 'Students';
 const QUIZ_SHEET_NAME = 'QuizScores';
 const CHAT_SHEET_NAME = 'ChatLogs';
+const ACTIVITY_SHEET_NAME = 'ActivityLogs';
 
 const HEADERS = [
   'Timestamp',
@@ -48,6 +49,17 @@ const CHAT_HEADERS = [
   'Answer',
   'Matched Topic',
   'UI Language'
+];
+
+const ACTIVITY_HEADERS = [
+  'Timestamp',
+  'Session ID',
+  'Action',
+  'Target',
+  'Detail',
+  'UI Language',
+  'Theme',
+  'Font Size'
 ];
 
 /**
@@ -122,14 +134,58 @@ function getOrCreateChatSheet() {
   return sheet;
 }
 
+function getOrCreateActivitySheet() {
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  let sheet = ss.getSheetByName(ACTIVITY_SHEET_NAME);
+
+  if (!sheet) {
+    sheet = ss.insertSheet(ACTIVITY_SHEET_NAME);
+  }
+
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(ACTIVITY_HEADERS);
+    const headerRange = sheet.getRange(1, 1, 1, ACTIVITY_HEADERS.length);
+    headerRange
+      .setFontWeight('bold')
+      .setBackground('#0f766e')
+      .setFontColor('#ffffff')
+      .setHorizontalAlignment('center');
+    sheet.setFrozenRows(1);
+    sheet.autoResizeColumns(1, ACTIVITY_HEADERS.length);
+  }
+
+  return sheet;
+}
+
 /**
- * รับข้อมูลนักศึกษา คะแนนแบบทดสอบ หรือประวัติถาม-ตอบ Chatbot ผ่าน HTTP POST
+ * รับข้อมูลนักศึกษา คะแนนแบบทดสอบ ประวัติแชทบอท หรือ Activity Logfile ผ่าน HTTP POST
  */
 function doPost(e) {
   try {
     const raw = e && e.postData && e.postData.contents ? e.postData.contents : '{}';
     const data = JSON.parse(raw);
     const timestamp = Utilities.formatDate(new Date(), 'Asia/Bangkok', 'yyyy-MM-dd HH:mm:ss');
+
+    if (data.type === 'activity_batch' && Array.isArray(data.logs) && data.logs.length > 0) {
+      const actSheet = getOrCreateActivitySheet();
+      const rows = data.logs.map(function (item) {
+        return [
+          String(item.timestamp || timestamp),
+          String(item.sessionId || ''),
+          String(item.action || ''),
+          String(item.target || ''),
+          String(item.detail || ''),
+          String(item.language || 'th'),
+          String(item.theme || 'dark'),
+          String(item.fontSize || 'md')
+        ];
+      });
+      const startRow = actSheet.getLastRow() + 1;
+      actSheet.getRange(startRow, 1, rows.length, ACTIVITY_HEADERS.length).setValues(rows);
+      return ContentService
+        .createTextOutput(JSON.stringify({ ok: true, type: 'activity_batch', count: rows.length }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
 
     if (data.type === 'chat') {
       const chatSheet = getOrCreateChatSheet();

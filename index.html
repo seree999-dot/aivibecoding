@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <!-- Ambient Background Orbs -->
@@ -1091,6 +1091,18 @@ themeToggle.addEventListener('click', () => {
 
       <!-- Dashboard View -->
       <div class="admin-dashboard-view" id="adminDashboardView" hidden>
+        <!-- Admin Section Tabs -->
+        <div class="admin-view-tabs" role="tablist">
+          <button type="button" class="lab-tab is-active" data-admin-tab="students" role="tab" aria-selected="true" data-i18n="admin.tabStudents">
+            📋 รายงานนักศึกษา
+          </button>
+          <button type="button" class="lab-tab" data-admin-tab="logs" role="tab" aria-selected="false" data-i18n="admin.tabLogs">
+            📜 บันทึกกิจกรรม (Logfile)
+          </button>
+        </div>
+
+        <!-- Tab 1: Students Report -->
+        <div class="admin-tab-panel is-active" id="adminStudentsPanel" data-admin-panel="students">
         <!-- KPI Summary Cards -->
         <div class="admin-kpi-grid">
           <div class="kpi-card">
@@ -1184,10 +1196,61 @@ themeToggle.addEventListener('click', () => {
             <tbody id="adminTableBody"></tbody>
           </table>
         </div>
+        </div>
+
+        <!-- Tab 2: Activity Logfile Panel -->
+        <div class="admin-tab-panel" id="adminLogsPanel" data-admin-panel="logs">
+          <div class="admin-toolbar">
+            <div class="admin-filters">
+              <input
+                type="search"
+                id="logSearchInput"
+                class="admin-search"
+                placeholder="ค้นหากิจกรรม, เป้าหมาย, รายละเอียด..."
+                aria-label="ค้นหา Logfile"
+              />
+              <select id="logActionFilter" aria-label="กรองตามประเภทกิจกรรม">
+                <option value="all" data-i18n="admin.logAllActions">ทุกกิจกรรม</option>
+              </select>
+            </div>
+            <div class="admin-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="downloadLogTxtBtn" data-i18n="admin.downloadLog">
+                📄 ดาวน์โหลด .LOG
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="downloadLogCsvBtn" data-i18n="admin.downloadLogCsv">
+                📥 ดาวน์โหลด .CSV
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" id="syncLogsSheetBtn" data-i18n="admin.syncLogsSheet">
+                ☁️ ซิงก์ลง Sheet
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="clearLogsBtn" data-i18n="admin.clearLogs">
+                🗑️ ล้าง Log
+              </button>
+            </div>
+          </div>
+
+          <div class="form-status" id="adminLogStatus" role="status" aria-live="polite"></div>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th data-i18n="admin.colTime">วันเวลา</th>
+                  <th data-i18n="admin.logColAction">กิจกรรม</th>
+                  <th data-i18n="admin.logColTarget">เป้าหมาย</th>
+                  <th data-i18n="admin.logColDetail">รายละเอียด</th>
+                  <th data-i18n="admin.logColEnv">สภาพแวดล้อม</th>
+                </tr>
+              </thead>
+              <tbody id="adminLogsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>
