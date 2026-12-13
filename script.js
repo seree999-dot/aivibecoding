@@ -1152,8 +1152,8 @@ function findOfflineAnswer(rawQuery, lang) {
    ========================================================================== */
 const GOOGLE_SHEET_CONFIG = {
   spreadsheetId: '1NE5G79bSHJFuCZyMWb7FExFyHM8wU9kUtjermYmSnuI',
-  // วาง Web App URL ที่ได้จากการ Deploy google-apps-script/Code.gs ที่นี่ (หรือตั้งค่าผ่านหน้าเว็บ)
-  defaultWebAppUrl: ''
+  // Web App URL ที่ได้จากการ Deploy google-apps-script/Code.gs
+  defaultWebAppUrl: 'https://script.google.com/macros/s/AKfycbxQneyAzUROe4ZqhhQJpBKhvTdnDpowNs40eZGFbApcmh7SCzxyBr2ttD5pq_6Kl14DxA/exec'
 };
 
 const STUDENTS_STORAGE_KEY = 'ai-vibe-students';
