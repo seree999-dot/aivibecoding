@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <!-- Ambient Background Orbs -->
@@ -33,6 +33,7 @@
         <a href="#tools" class="nav-link" data-i18n="nav.tools">เครื่องมือ</a>
         <a href="#projects" class="nav-link" data-i18n="nav.projects">ผลงาน</a>
         <a href="#assessment" class="nav-link" data-i18n="nav.assessment">การประเมินผล</a>
+        <a href="#quiz" class="nav-link" data-i18n="nav.quiz">แบบทดสอบ</a>
         <a href="#register" class="nav-link" data-i18n="nav.register">ลงทะเบียน</a>
         <a href="#faq" class="nav-link" data-i18n="nav.faq">FAQ</a>
       </nav>
@@ -643,8 +644,111 @@ themeToggle.addEventListener('click', () => {
       </div>
     </section>
 
+    <!-- Interactive 10-Question Quiz & Scoring System -->
+    <section class="section" id="quiz">
+      <div class="container container-narrow">
+        <div class="section-header reveal">
+          <span class="section-tag">KNOWLEDGE CHECK • 10 QUESTIONS</span>
+          <h2 class="section-title" data-i18n="quiz.title">แบบทดสอบวัดความเข้าใจ (10 ข้อ)</h2>
+          <p class="section-desc" data-i18n="quiz.desc">
+            ทดสอบความรู้จากเนื้อหาทั้ง 6 โมดูล ระบบตรวจให้คะแนนอัตโนมัติพร้อมเฉลยและคำอธิบายครบทุกข้อ
+          </p>
+        </div>
+
+        <div class="quiz-card reveal" id="quizCard">
+          <!-- Start Screen -->
+          <div class="quiz-start" id="quizStartView">
+            <div class="quiz-meta-pills">
+              <span class="quiz-pill" data-i18n="quiz.metaCount">📝 10 ข้อปรนัย</span>
+              <span class="quiz-pill" data-i18n="quiz.metaPass">🎯 เกณฑ์ผ่าน 60% (6/10)</span>
+              <span class="quiz-pill" data-i18n="quiz.metaInstant">⚡ ตรวจคะแนนทันที + เฉลย</span>
+            </div>
+
+            <div class="form-row quiz-user-row">
+              <div class="form-group">
+                <label for="quizStudentId" data-i18n="quiz.studentIdLabel">รหัสนักศึกษา</label>
+                <input type="text" id="quizStudentId" placeholder="เช่น 670123456" />
+              </div>
+              <div class="form-group">
+                <label for="quizStudentName" data-i18n="quiz.studentNameLabel">ชื่อ-นามสกุล</label>
+                <input type="text" id="quizStudentName" placeholder="เช่น สมชาย ใจดี" />
+              </div>
+            </div>
+
+            <div class="quiz-start-actions">
+              <button type="button" class="btn btn-primary" id="startQuizBtn" data-i18n="quiz.startBtn">
+                เริ่มทำแบบทดสอบ →
+              </button>
+              <span class="quiz-last-score" id="quizLastScoreBadge" hidden></span>
+            </div>
+          </div>
+
+          <!-- Active Question View -->
+          <div class="quiz-active" id="quizActiveView" hidden>
+            <div class="quiz-progress-head">
+              <span class="quiz-counter" id="quizCounter">ข้อที่ 1 / 10</span>
+              <span class="quiz-answered-count" id="quizAnsweredCount">ตอบแล้ว 0 / 10</span>
+            </div>
+            <div class="quiz-progress-track">
+              <div class="quiz-progress-fill" id="quizProgressFill" style="width: 10%"></div>
+            </div>
+
+            <!-- Question Number Dots (1..10) -->
+            <div class="quiz-dots" id="quizDots" role="navigation" aria-label="เลือกข้อคำถาม"></div>
+
+            <div class="quiz-question-box">
+              <span class="quiz-module-tag" id="quizModuleTag">Module 01</span>
+              <h3 class="quiz-question-text" id="quizQuestionText"></h3>
+              <div class="quiz-options" id="quizOptions" role="radiogroup"></div>
+            </div>
+
+            <div class="quiz-nav-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="quizPrevBtn" data-i18n="quiz.prevBtn">
+                ← ข้อก่อนหน้า
+              </button>
+              <div class="quiz-nav-right">
+                <button type="button" class="btn btn-secondary btn-sm" id="quizNextBtn" data-i18n="quiz.nextBtn">
+                  ข้อถัดไป →
+                </button>
+                <button type="button" class="btn btn-primary btn-sm" id="quizSubmitBtn" hidden data-i18n="quiz.submitBtn">
+                  ส่งคำตอบและตรวจคะแนน ✓
+                </button>
+              </div>
+            </div>
+            <div class="form-status" id="quizValidationMsg" role="alert"></div>
+          </div>
+
+          <!-- Result & Answer Key View -->
+          <div class="quiz-result" id="quizResultView" hidden>
+            <div class="result-hero">
+              <div class="result-ring" id="quizScoreRing">
+                <strong id="quizScoreNum">0/10</strong>
+                <span id="quizScorePct">0%</span>
+              </div>
+              <div class="result-summary">
+                <span class="result-grade-badge" id="quizGradeBadge"></span>
+                <h3 id="quizResultHeadline"></h3>
+                <p id="quizResultStudentMeta"></p>
+                <div class="form-status" id="quizSaveStatus"></div>
+                <div class="result-actions">
+                  <button type="button" class="btn btn-primary btn-sm" id="quizRetakeBtn" data-i18n="quiz.retakeBtn">
+                    ทำแบบทดสอบใหม่ ↻
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="quiz-review-header">
+              <h4 data-i18n="quiz.reviewTitle">📋 เฉลยและคำอธิบายครบทั้ง 10 ข้อ</h4>
+            </div>
+            <div class="quiz-review-list" id="quizReviewList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Student Data Collection Section (Google Sheets Integration) -->
-    <section class="section" id="register">
+    <section class="section section-alt" id="register">
       <div class="container">
         <div class="section-header reveal">
           <span class="section-tag">STUDENT REGISTRATION</span>
@@ -783,7 +887,7 @@ themeToggle.addEventListener('click', () => {
     </section>
 
     <!-- FAQ Section -->
-    <section class="section section-alt" id="faq">
+    <section class="section" id="faq">
       <div class="container container-narrow">
         <div class="section-header reveal">
           <span class="section-tag">FAQ</span>
@@ -1077,6 +1181,6 @@ themeToggle.addEventListener('click', () => {
     </div>
   </div>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>

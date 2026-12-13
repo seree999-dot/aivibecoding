@@ -15,6 +15,7 @@
 
 const SPREADSHEET_ID = '1NE5G79bSHJFuCZyMWb7FExFyHM8wU9kUtjermYmSnuI';
 const SHEET_NAME = 'Students';
+const QUIZ_SHEET_NAME = 'QuizScores';
 
 const HEADERS = [
   'Timestamp',
@@ -27,6 +28,17 @@ const HEADERS = [
   'Project Idea',
   'UI Language',
   'Status'
+];
+
+const QUIZ_HEADERS = [
+  'Timestamp',
+  'Student ID',
+  'Full Name',
+  'Score',
+  'Total',
+  'Percent',
+  'Result',
+  'UI Language'
 ];
 
 /**
@@ -55,16 +67,57 @@ function getOrCreateStudentsSheet() {
   return sheet;
 }
 
+function getOrCreateQuizSheet() {
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  let sheet = ss.getSheetByName(QUIZ_SHEET_NAME);
+
+  if (!sheet) {
+    sheet = ss.insertSheet(QUIZ_SHEET_NAME);
+  }
+
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(QUIZ_HEADERS);
+    const headerRange = sheet.getRange(1, 1, 1, QUIZ_HEADERS.length);
+    headerRange
+      .setFontWeight('bold')
+      .setBackground('#0891b2')
+      .setFontColor('#ffffff')
+      .setHorizontalAlignment('center');
+    sheet.setFrozenRows(1);
+    sheet.autoResizeColumns(1, QUIZ_HEADERS.length);
+  }
+
+  return sheet;
+}
+
 /**
- * รับข้อมูลนักศึกษาจากหน้าเว็บผ่าน HTTP POST และจัดเก็บอัตโนมัติ
+ * รับข้อมูลนักศึกษาหรือคะแนนแบบทดสอบจากหน้าเว็บผ่าน HTTP POST และจัดเก็บอัตโนมัติ
  */
 function doPost(e) {
   try {
     const raw = e && e.postData && e.postData.contents ? e.postData.contents : '{}';
     const data = JSON.parse(raw);
+    const timestamp = Utilities.formatDate(new Date(), 'Asia/Bangkok', 'yyyy-MM-dd HH:mm:ss');
+
+    if (data.type === 'quiz') {
+      const quizSheet = getOrCreateQuizSheet();
+      const quizRow = [
+        timestamp,
+        String(data.studentId || '').trim(),
+        String(data.fullName || '').trim(),
+        Number(data.score || 0),
+        Number(data.total || 10),
+        String(data.percent || 0) + '%',
+        String(data.grade || '').trim(),
+        String(data.language || 'th').trim()
+      ];
+      quizSheet.appendRow(quizRow);
+      return ContentService
+        .createTextOutput(JSON.stringify({ ok: true, type: 'quiz', timestamp: timestamp }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
 
     const sheet = getOrCreateStudentsSheet();
-    const timestamp = Utilities.formatDate(new Date(), 'Asia/Bangkok', 'yyyy-MM-dd HH:mm:ss');
 
     const rowValues = [
       timestamp,

@@ -17,6 +17,7 @@ const TRANSLATIONS = {
       tools: 'เครื่องมือ',
       projects: 'ผลงาน',
       assessment: 'การประเมินผล',
+      quiz: 'แบบทดสอบ',
       register: 'ลงทะเบียน',
       faq: 'FAQ',
       cta: 'ดูแผนการสอน'
@@ -158,6 +159,37 @@ const TRANSLATIONS = {
       copy: '© 2026 รายวิชา AI Vibe Code • สร้างด้วย HTML5, CSS3 และ JavaScript',
       top: 'กลับขึ้นด้านบน ↑'
     },
+    quiz: {
+      title: 'แบบทดสอบวัดความเข้าใจ (10 ข้อ)',
+      desc: 'ทดสอบความรู้จากเนื้อหาทั้ง 6 โมดูล ระบบตรวจให้คะแนนอัตโนมัติพร้อมเฉลยและคำอธิบายครบทุกข้อ',
+      metaCount: '📝 10 ข้อปรนัย',
+      metaPass: '🎯 เกณฑ์ผ่าน 60% (6/10)',
+      metaInstant: '⚡ ตรวจคะแนนทันที + เฉลย',
+      studentIdLabel: 'รหัสนักศึกษา',
+      studentNameLabel: 'ชื่อ-นามสกุล',
+      startBtn: 'เริ่มทำแบบทดสอบ →',
+      prevBtn: '← ข้อก่อนหน้า',
+      nextBtn: 'ข้อถัดไป →',
+      submitBtn: 'ส่งคำตอบและตรวจคะแนน ✓',
+      retakeBtn: 'ทำแบบทดสอบใหม่ ↻',
+      reviewTitle: '📋 เฉลยและคำอธิบายครบทั้ง 10 ข้อ',
+      counterTpl: 'ข้อที่ {cur} / {total}',
+      answeredTpl: 'ตอบแล้ว {done} / {total}',
+      missingAnswers: 'กรุณาตอบให้ครบทั้ง 10 ข้อก่อนส่งคำตอบ (ยังเหลือ {left} ข้อ)',
+      lastScoreTpl: 'คะแนนล่าสุด: {score}/10 ({pct}%)',
+      gradeExcellent: '🏆 ยอดเยี่ยม (Vibe Master)',
+      gradeGood: '⭐ ดีมาก (Ready to Build)',
+      gradePass: '👍 ผ่านเกณฑ์ (Passed)',
+      gradeReview: '📚 ควรทบทวนเนื้อหาเพิ่ม',
+      headlinePass: 'ยินดีด้วย! คุณผ่านเกณฑ์แบบทดสอบรายวิชา AI Vibe Code',
+      headlineFail: 'ยังไม่ผ่านเกณฑ์ 60% ลองทบทวนเฉลยด้านล่างแล้วทำใหม่อีกครั้งนะครับ',
+      yourAnswer: 'คำตอบของคุณ:',
+      correctAnswer: 'คำตอบที่ถูกต้อง:',
+      explanationLabel: 'คำอธิบาย:',
+      savedToSheet: 'บันทึกคะแนนลงเครื่องและส่งไปที่ Google Sheet (แท็บ QuizScores) แล้ว ✓',
+      savedLocalOnly: 'บันทึกคะแนนไว้ในเครื่องเรียบร้อยแล้ว ✓',
+      anonymous: 'ผู้เรียนทั่วไป'
+    },
     register: {
       title: 'ลงทะเบียนและเก็บข้อมูลนักศึกษา',
       desc: 'กรอกข้อมูลนักศึกษาเพื่อจัดเก็บลง Google Sheet ของรายวิชาโดยอัตโนมัติ รองรับการสำรองข้อมูลออฟไลน์และส่งออกเป็นไฟล์ CSV',
@@ -274,6 +306,7 @@ const TRANSLATIONS = {
       tools: 'Tools',
       projects: 'Projects',
       assessment: 'Assessment',
+      quiz: 'Quiz',
       register: 'Register',
       faq: 'FAQ',
       cta: 'View Syllabus'
@@ -414,6 +447,37 @@ Workflow:
     footer: {
       copy: '© 2026 AI Vibe Code Course • Built with HTML5, CSS3 & JavaScript',
       top: 'Back to top ↑'
+    },
+    quiz: {
+      title: 'Knowledge Check Quiz (10 Questions)',
+      desc: 'Test your understanding across all 6 modules with instant automatic scoring and detailed explanations.',
+      metaCount: '📝 10 Multiple Choice',
+      metaPass: '🎯 Pass Score: 60% (6/10)',
+      metaInstant: '⚡ Instant Grading + Key',
+      studentIdLabel: 'Student ID',
+      studentNameLabel: 'Full Name',
+      startBtn: 'Start Quiz →',
+      prevBtn: '← Previous',
+      nextBtn: 'Next →',
+      submitBtn: 'Submit & Grade ✓',
+      retakeBtn: 'Retake Quiz ↻',
+      reviewTitle: '📋 Answer Key & Explanations (All 10 Questions)',
+      counterTpl: 'Question {cur} / {total}',
+      answeredTpl: 'Answered {done} / {total}',
+      missingAnswers: 'Please answer all 10 questions before submitting ({left} remaining).',
+      lastScoreTpl: 'Last Score: {score}/10 ({pct}%)',
+      gradeExcellent: '🏆 Excellent (Vibe Master)',
+      gradeGood: '⭐ Very Good (Ready to Build)',
+      gradePass: '👍 Passed',
+      gradeReview: '📚 Needs Review',
+      headlinePass: 'Congratulations! You passed the AI Vibe Code quiz.',
+      headlineFail: 'Below 60% pass mark — review the explanations below and try again!',
+      yourAnswer: 'Your answer:',
+      correctAnswer: 'Correct answer:',
+      explanationLabel: 'Explanation:',
+      savedToSheet: 'Score saved locally and sent to Google Sheet (QuizScores tab) ✓',
+      savedLocalOnly: 'Score saved locally on this device ✓',
+      anonymous: 'Guest Learner'
     },
     register: {
       title: 'Student Registration & Data Collection',
@@ -590,6 +654,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initOfflineChatbot();
   initStudentRegistration();
   initAdminReport();
+  initCourseQuiz();
 
   applyFontSize(currentFontSize);
   applyLanguage(currentLang);
@@ -739,6 +804,7 @@ function applyLanguage(lang) {
   syncChatbotLanguage();
   updateSheetStatusUI();
   syncAdminLanguage();
+  syncQuizLanguage();
 }
 
 /* 3. Mobile Navigation Drawer */
@@ -1040,6 +1106,13 @@ const CHAT_KNOWLEDGE = [
     keywords: ['คะแนน', 'ประเมินผล', 'เกรด', 'สอบ', 'สัดส่วน', 'ผู้สอน', 'อาจารย์', 'ตารางเรียน', 'ติดต่อ', 'assessment', 'grade', 'grading', 'instructor', 'schedule', 'contact'],
     th: 'เกณฑ์การประเมินผล (รวม 100%):\n• การเข้าเรียนและการมีส่วนร่วม: 10%\n• Workshop & แบบฝึกหัดประจำโมดูล: 40%\n• Capstone Project (โปรเจกต์จบ & นำเสนอ): 50%\n\nรูปแบบการเรียนเป็นบรรยาย + ปฏิบัติการ (Workshop-Based) ส่วนชื่อผู้สอน ตารางเรียน และช่องทางติดต่อสามารถดูได้ที่ส่วน "การประเมินผลและข้อมูลรายวิชา" ครับ',
     en: 'Grading Breakdown (100% total):\n• Attendance & Participation: 10%\n• Weekly Workshops & Module Exercises: 40%\n• Capstone Project & Final Demo: 50%\n\nFormat: Lecture + Hands-on Workshop. Instructor, schedule, and contact details are listed in the Assessment & Info section.'
+  },
+  {
+    id: 'quizSection',
+    section: '#quiz',
+    keywords: ['แบบทดสอบ', 'ข้อสอบ', 'ควิซ', '10 ข้อ', 'ให้คะแนน', 'ตรวจคะแนน', 'quiz', 'test', 'score'],
+    th: 'เว็บไซต์มีระบบแบบทดสอบวัดความเข้าใจจำนวน 10 ข้อ (#quiz) ครอบคลุมเนื้อหาทั้ง 6 โมดูล ตรวจให้คะแนนอัตโนมัติ (เกณฑ์ผ่าน 60% หรือ 6/10) พร้อมเฉลยและคำอธิบายครบทุกข้อครับ',
+    en: 'The website includes a 10-question Knowledge Check Quiz (#quiz) covering all 6 modules with instant automatic scoring (60% / 6 out of 10 to pass) and full explanations.'
   },
   {
     id: 'register',
@@ -1802,5 +1875,586 @@ function syncAdminLanguage() {
   }
   if (sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true') {
     renderAdminReport();
+  }
+}
+
+/* ==========================================================================
+   13. 10-Question Interactive Quiz & Automatic Scoring System
+   ========================================================================== */
+const QUIZ_STORAGE_KEY = 'ai-vibe-quiz-scores';
+
+const QUIZ_QUESTIONS = [
+  {
+    module: 'Module 01',
+    correct: 1,
+    th: {
+      q: 'หัวใจสำคัญของแนวคิด "AI Vibe Coding" คือข้อใด?',
+      options: [
+        'ปล่อยให้ AI เขียนโค้ดทั้งหมดโดยมนุษย์ไม่ต้องตรวจสอบ',
+        'ผสานความคิดสร้างสรรค์และการออกแบบของมนุษย์เข้ากับความเร็วของ AI อย่างเป็นระบบ',
+        'ท่องจำ Syntax ของทุกภาษาโปรแกรมให้ได้ก่อนเริ่มทำเว็บ',
+        'ใช้ AI สร้างเฉพาะภาพประกอบโดยไม่เขียนโค้ดเลย'
+      ],
+      exp: 'Vibe Coding เน้นการทำงานร่วมกันระหว่างมนุษย์ (Human-in-the-Loop) ในฐานะผู้ออกแบบและตรวจสอบ กับ AI ในฐานะผู้ช่วยสร้างโค้ด'
+    },
+    en: {
+      q: 'What is the core idea of "AI Vibe Coding"?',
+      options: [
+        'Letting AI write everything with zero human review',
+        'Combining human creativity and product design with AI speed systematically',
+        'Memorizing every programming language syntax before building anything',
+        'Using AI only for images without touching code'
+      ],
+      exp: 'Vibe Coding pairs Human-in-the-Loop design and verification with AI code generation.'
+    }
+  },
+  {
+    module: 'Module 01',
+    correct: 2,
+    th: {
+      q: 'ในกระบวนการ Human-in-the-Loop บทบาทของมนุษย์เปรียบเสมือนข้อใดมากที่สุด?',
+      options: [
+        'ผู้คัดลอกโค้ดโดยไม่อ่านผลลัพธ์',
+        'เครื่องจักรที่รันโค้ดแทนเบราว์เซอร์',
+        'ผู้กำกับ สถาปนิก และผู้ตรวจสอบคุณภาพของระบบ',
+        'ผู้ชมที่รอผลลัพธ์ตอนจบเท่านั้น'
+      ],
+      exp: 'มนุษย์มีหน้าที่กำหนดเป้าหมาย วางสถาปัตยกรรม ตรวจรับงาน และตัดสินใจด้าน UX และความปลอดภัย'
+    },
+    en: {
+      q: 'In Human-in-the-Loop AI coding, what is the human’s primary role?',
+      options: [
+        'Copy-pasting code without checking output',
+        'Acting as a browser runtime',
+        'System director, architect, and quality reviewer',
+        'Passive observer waiting until the end'
+      ],
+      exp: 'Humans set the goals, architecture, UX decisions, and verify code quality and safety.'
+    }
+  },
+  {
+    module: 'Module 02',
+    correct: 0,
+    th: {
+      q: 'เครื่องมือใดบนเว็บเบราว์เซอร์ที่ใช้อ่าน Error ของ JavaScript และตรวจสอบโครงสร้าง HTML/CSS ได้ทันที?',
+      options: [
+        'Browser DevTools (Console & Elements)',
+        'Microsoft Word',
+        'File Explorer',
+        'Calculator'
+      ],
+      exp: 'Browser DevTools (กด F12) มีแท็บ Console สำหรับดู Error และแท็บ Elements สำหรับตรวจโครงสร้างและสไตล์ของหน้าเว็บ'
+    },
+    en: {
+      q: 'Which built-in browser tool lets you inspect HTML/CSS and read JavaScript errors?',
+      options: [
+        'Browser DevTools (Console & Elements)',
+        'Microsoft Word',
+        'File Explorer',
+        'Calculator'
+      ],
+      exp: 'Browser DevTools (F12) provides Console for JS errors and Elements for inspecting DOM and styles.'
+    }
+  },
+  {
+    module: 'Module 03',
+    correct: 3,
+    th: {
+      q: 'เทคนิค "Plan First" ในการเขียน Prompt เพื่อสร้างซอฟต์แวร์มีประโยชน์อย่างไร?',
+      options: [
+        'ทำให้ AI ใช้เวลานานขึ้นโดยไม่จำเป็น',
+        'ทำให้ไม่ต้องทดสอบโค้ดหลังสร้างเสร็จ',
+        'บังคับให้เขียนทุกอย่างในไฟล์เดียวเสมอ',
+        'ช่วยให้เห็นโครงสร้างภาพรวมตรงกันก่อนลงมือเขียนโค้ด ลดการแก้ซ้ำ'
+      ],
+      exp: 'การให้ AI ร่างโครงสร้างและแผนก่อนลงมือสร้างจริงช่วยลดความคลาดเคลื่อนและลดการรื้อแก้หลายรอบ'
+    },
+    en: {
+      q: 'Why is the "Plan First" technique valuable when prompting AI for software?',
+      options: [
+        'It makes AI respond slower on purpose',
+        'It eliminates the need for testing',
+        'It forces everything into a single file',
+        'It aligns on structure and requirements before coding, reducing rework'
+      ],
+      exp: 'Drafting a plan before generating code prevents misunderstandings and minimizes rework.'
+    }
+  },
+  {
+    module: 'Module 03',
+    correct: 1,
+    th: {
+      q: 'เมื่อต้องการสร้างโปรเจกต์ขนาดใหญ่ วิธีใดช่วยให้ AI สร้างโค้ดได้แม่นยำและควบคุมง่ายที่สุด?',
+      options: [
+        'สั่งทั้งหมดในประโยคสั้นๆ ประโยคเดียวโดยไม่ระบุรายละเอียด',
+        'แตกงานใหญ่เป็นงานย่อย (Task Decomposition) แล้วค่อยๆ ปรับทีละส่วน',
+        'ไม่บอกเป้าหมายหรือกลุ่มผู้ใช้งานให้ AI ทราบ',
+        'คัดลอกโค้ดที่ไม่เกี่ยวข้องใส่เข้าไปเยอะๆ'
+      ],
+      exp: 'Task Decomposition + Iterative Refinement ทำให้ AI โฟกัสได้ดีและเราตรวจสอบความถูกต้องได้ทีละส่วน'
+    },
+    en: {
+      q: 'What is the most effective way to guide AI when building a larger project?',
+      options: [
+        'Use one vague sentence with no specifications',
+        'Break the project into smaller tasks (Task Decomposition) and iterate step by step',
+        'Hide the target audience and goals from the AI',
+        'Paste unrelated code into the prompt'
+      ],
+      exp: 'Task Decomposition and iterative refinement keep AI accurate and easy to verify.'
+    }
+  },
+  {
+    module: 'Module 04',
+    correct: 0,
+    th: {
+      q: 'ในโครงสร้างเว็บมาตรฐานแบบแยกไฟล์ (index.html, styles.css, script.js) ไฟล์ใดทำหน้าที่ควบคุมลูกเล่นโต้ตอบ (Interactive Logic)?',
+      options: [
+        'script.js (JavaScript)',
+        'styles.css (CSS)',
+        'index.html (HTML)',
+        'website-qr.png'
+      ],
+      exp: 'HTML กำหนดโครงสร้างเนื้อหา, CSS กำหนดการตกแต่งและเลย์เอาต์ และ JavaScript (script.js) ควบคุมการทำงานโต้ตอบ'
+    },
+    en: {
+      q: 'In a separated web structure (index.html, styles.css, script.js), which file handles interactive logic?',
+      options: [
+        'script.js (JavaScript)',
+        'styles.css (CSS)',
+        'index.html (HTML)',
+        'website-qr.png'
+      ],
+      exp: 'HTML defines structure, CSS defines visual styling, and JavaScript controls interactive behavior.'
+    }
+  },
+  {
+    module: 'Module 04',
+    correct: 2,
+    th: {
+      q: 'ฟีเจอร์ใดของเบราว์เซอร์ที่ใช้บันทึกค่าโหมดกลางวัน/กลางคืน หรือข้อมูลชั่วคราวไว้ในเครื่องผู้ใช้แม้รีเฟรชหน้าเว็บ?',
+      options: [
+        'alert()',
+        'console.log()',
+        'localStorage',
+        'window.print()'
+      ],
+      exp: 'localStorage ช่วยเก็บข้อมูลแบบ Key-Value ไว้บนเบราว์เซอร์ของผู้ใช้ ทำให้จำค่าการตั้งค่าได้แม้ปิดและเปิดใหม่'
+    },
+    en: {
+      q: 'Which browser feature persists user settings (like Day/Night theme) across page reloads?',
+      options: [
+        'alert()',
+        'console.log()',
+        'localStorage',
+        'window.print()'
+      ],
+      exp: 'localStorage stores key-value pairs in the browser so preferences persist across reloads.'
+    }
+  },
+  {
+    module: 'Module 04',
+    correct: 1,
+    th: {
+      q: 'แนวคิด "Responsive Web Design" หมายถึงข้อใด?',
+      options: [
+        'เว็บไซต์ที่เปิดได้เฉพาะบนคอมพิวเตอร์หน้าจอใหญ่',
+        'เว็บไซต์ที่ปรับขนาดและจัดวางเลย์เอาต์ให้สวยงามอัตโนมัติทั้งคอมพิวเตอร์ แท็บเล็ต และมือถือ',
+        'เว็บไซต์ที่มีแต่ข้อความไม่มีรูปภาพ',
+        'เว็บไซต์ที่ต้องติดตั้งแอปก่อนใช้งาน'
+      ],
+      exp: 'Responsive Design ใช้ CSS Grid/Flexbox และ Media Queries เพื่อให้ใช้งานได้ดีบนทุกขนาดหน้าจอ'
+    },
+    en: {
+      q: 'What does "Responsive Web Design" mean?',
+      options: [
+        'A website that only works on large desktop monitors',
+        'A website that adapts its layout cleanly across desktop, tablet, and mobile screens',
+        'A text-only website without images',
+        'A website requiring native app installation'
+      ],
+      exp: 'Responsive Design uses flexible grids and media queries to look great on any screen size.'
+    }
+  },
+  {
+    module: 'Module 05',
+    correct: 3,
+    th: {
+      q: 'ข้อใดเป็นหลักความปลอดภัยสำคัญ (Code Safety) เมื่อพัฒนาเว็บไซต์ Frontend แบบสาธารณะ?',
+      options: [
+        'ใส่รหัสผ่านส่วนตัวไว้ในโค้ด HTML เพื่อให้จำง่าย',
+        'ไม่จำเป็นต้องตรวจโค้ดที่ AI สร้างเลย',
+        'ปิดการใช้งาน HTTPS เพื่อให้เว็บโหลดเร็วขึ้น',
+        'ไม่เก็บ API Key ลับหรือข้อมูลรหัสผ่านสำคัญไว้ในโค้ดฝั่ง Frontend ที่ทุกคนเปิดดูได้'
+      ],
+      exp: 'โค้ด Frontend (HTML/CSS/JS) ทุกคนสามารถเปิดดู Source Code ได้ จึงห้ามฝัง Secret/API Key ที่มีความลับไว้โดยเด็ดขาด'
+    },
+    en: {
+      q: 'Which is an essential Code Safety rule for public Frontend websites?',
+      options: [
+        'Put personal passwords directly in HTML for convenience',
+        'Never review AI-generated code',
+        'Disable HTTPS to make pages load faster',
+        'Never expose secret API keys or private credentials in public Frontend code'
+      ],
+      exp: 'Anyone can inspect public Frontend source code, so secrets and private keys must never be hardcoded there.'
+    }
+  },
+  {
+    module: 'Module 06',
+    correct: 0,
+    th: {
+      q: 'บริการใดที่ใช้เผยแพร่ (Deploy) เว็บไซต์ Static HTML/CSS/JS จาก GitHub Repository ขึ้นออนไลน์ฟรีพร้อม HTTPS?',
+      options: [
+        'GitHub Pages หรือ Cloudflare Pages',
+        'Microsoft Paint',
+        'Notepad',
+        'Localhost Offline Mode'
+      ],
+      exp: 'GitHub Pages และ Cloudflare Pages สามารถเชื่อมกับ Git Repository เพื่อ Deploy เว็บไซต์ออนไลน์ได้ฟรีพร้อม HTTPS'
+    },
+    en: {
+      q: 'Which service lets you deploy a static HTML/CSS/JS site from a GitHub repo live online with free HTTPS?',
+      options: [
+        'GitHub Pages or Cloudflare Pages',
+        'Microsoft Paint',
+        'Notepad',
+        'Localhost Offline Mode'
+      ],
+      exp: 'GitHub Pages and Cloudflare Pages connect directly to Git repos for free static hosting with HTTPS.'
+    }
+  }
+];
+
+const quizState = {
+  mode: 'start',
+  currentIndex: 0,
+  answers: Array(QUIZ_QUESTIONS.length).fill(null),
+  lastResult: null
+};
+
+function initCourseQuiz() {
+  const startBtn = document.getElementById('startQuizBtn');
+  const prevBtn = document.getElementById('quizPrevBtn');
+  const nextBtn = document.getElementById('quizNextBtn');
+  const submitBtn = document.getElementById('quizSubmitBtn');
+  const retakeBtn = document.getElementById('quizRetakeBtn');
+
+  if (!startBtn) return;
+
+  const savedStudents = loadLocalStudents();
+  if (savedStudents.length) {
+    const latest = savedStudents[savedStudents.length - 1];
+    const idInput = document.getElementById('quizStudentId');
+    const nameInput = document.getElementById('quizStudentName');
+    if (idInput && !idInput.value) idInput.value = latest.studentId || '';
+    if (nameInput && !nameInput.value) nameInput.value = latest.fullName || '';
+  }
+
+  startBtn.addEventListener('click', () => {
+    quizState.mode = 'active';
+    quizState.currentIndex = 0;
+    quizState.answers = Array(QUIZ_QUESTIONS.length).fill(null);
+    showQuizView('active');
+    renderQuizQuestion();
+  });
+
+  prevBtn?.addEventListener('click', () => {
+    if (quizState.currentIndex > 0) {
+      quizState.currentIndex--;
+      renderQuizQuestion();
+    }
+  });
+
+  nextBtn?.addEventListener('click', () => {
+    if (quizState.currentIndex < QUIZ_QUESTIONS.length - 1) {
+      quizState.currentIndex++;
+      renderQuizQuestion();
+    }
+  });
+
+  submitBtn?.addEventListener('click', () => submitCourseQuiz());
+
+  retakeBtn?.addEventListener('click', () => {
+    quizState.mode = 'active';
+    quizState.currentIndex = 0;
+    quizState.answers = Array(QUIZ_QUESTIONS.length).fill(null);
+    quizState.lastResult = null;
+    showQuizView('active');
+    renderQuizQuestion();
+  });
+
+  renderQuizLastScoreBadge();
+}
+
+function showQuizView(view) {
+  const startV = document.getElementById('quizStartView');
+  const activeV = document.getElementById('quizActiveView');
+  const resultV = document.getElementById('quizResultView');
+  if (startV) startV.hidden = view !== 'start';
+  if (activeV) activeV.hidden = view !== 'active';
+  if (resultV) resultV.hidden = view !== 'result';
+}
+
+function renderQuizLastScoreBadge() {
+  const badge = document.getElementById('quizLastScoreBadge');
+  if (!badge) return;
+  try {
+    const list = JSON.parse(localStorage.getItem(QUIZ_STORAGE_KEY) || '[]');
+    if (!list.length) {
+      badge.hidden = true;
+      return;
+    }
+    const last = list[list.length - 1];
+    const dict = (TRANSLATIONS[currentLang] || TRANSLATIONS.th).quiz;
+    badge.textContent = dict.lastScoreTpl
+      .replace('{score}', String(last.score))
+      .replace('{pct}', String(last.percent));
+    badge.hidden = false;
+  } catch {
+    badge.hidden = true;
+  }
+}
+
+function renderQuizQuestion() {
+  const dict = (TRANSLATIONS[currentLang] || TRANSLATIONS.th).quiz;
+  const idx = quizState.currentIndex;
+  const total = QUIZ_QUESTIONS.length;
+  const qObj = QUIZ_QUESTIONS[idx];
+  const content = qObj[currentLang] || qObj.th;
+  const answeredCount = quizState.answers.filter((a) => a !== null).length;
+
+  const counterEl = document.getElementById('quizCounter');
+  const answeredEl = document.getElementById('quizAnsweredCount');
+  const fillEl = document.getElementById('quizProgressFill');
+  const modEl = document.getElementById('quizModuleTag');
+  const qTextEl = document.getElementById('quizQuestionText');
+  const optionsEl = document.getElementById('quizOptions');
+  const dotsEl = document.getElementById('quizDots');
+  const prevBtn = document.getElementById('quizPrevBtn');
+  const nextBtn = document.getElementById('quizNextBtn');
+  const submitBtn = document.getElementById('quizSubmitBtn');
+  const valMsg = document.getElementById('quizValidationMsg');
+
+  if (counterEl) {
+    counterEl.textContent = dict.counterTpl.replace('{cur}', String(idx + 1)).replace('{total}', String(total));
+  }
+  if (answeredEl) {
+    answeredEl.textContent = dict.answeredTpl.replace('{done}', String(answeredCount)).replace('{total}', String(total));
+  }
+  if (fillEl) {
+    fillEl.style.width = `${Math.round(((idx + 1) / total) * 100)}%`;
+  }
+  if (modEl) modEl.textContent = qObj.module;
+  if (qTextEl) qTextEl.textContent = `${idx + 1}. ${content.q}`;
+  if (valMsg) valMsg.textContent = '';
+
+  if (dotsEl) {
+    dotsEl.innerHTML = '';
+    for (let i = 0; i < total; i++) {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'quiz-dot-btn';
+      if (quizState.answers[i] !== null) dot.classList.add('is-answered');
+      if (i === idx) dot.classList.add('is-current');
+      dot.textContent = String(i + 1);
+      dot.addEventListener('click', () => {
+        quizState.currentIndex = i;
+        renderQuizQuestion();
+      });
+      dotsEl.appendChild(dot);
+    }
+  }
+
+  if (optionsEl) {
+    optionsEl.innerHTML = '';
+    const letters = ['A', 'B', 'C', 'D'];
+    content.options.forEach((optText, optIdx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-option-btn';
+      if (quizState.answers[idx] === optIdx) btn.classList.add('is-selected');
+      btn.setAttribute('role', 'radio');
+      btn.setAttribute('aria-checked', String(quizState.answers[idx] === optIdx));
+
+      const letterSpan = document.createElement('span');
+      letterSpan.className = 'option-letter';
+      letterSpan.textContent = letters[optIdx];
+
+      const textSpan = document.createElement('span');
+      textSpan.textContent = optText;
+
+      btn.appendChild(letterSpan);
+      btn.appendChild(textSpan);
+      btn.addEventListener('click', () => {
+        quizState.answers[idx] = optIdx;
+        renderQuizQuestion();
+      });
+      optionsEl.appendChild(btn);
+    });
+  }
+
+  if (prevBtn) prevBtn.disabled = idx === 0;
+  if (nextBtn) nextBtn.hidden = idx === total - 1;
+  if (submitBtn) submitBtn.hidden = !(idx === total - 1 || answeredCount === total);
+}
+
+async function submitCourseQuiz() {
+  const dict = (TRANSLATIONS[currentLang] || TRANSLATIONS.th).quiz;
+  const valMsg = document.getElementById('quizValidationMsg');
+  const unanswered = quizState.answers.filter((a) => a === null).length;
+
+  if (unanswered > 0) {
+    const firstMissing = quizState.answers.findIndex((a) => a === null);
+    if (firstMissing >= 0) {
+      quizState.currentIndex = firstMissing;
+      renderQuizQuestion();
+    }
+    if (valMsg) {
+      valMsg.textContent = dict.missingAnswers.replace('{left}', String(unanswered));
+      valMsg.className = 'form-status is-warn';
+    }
+    return;
+  }
+
+  const total = QUIZ_QUESTIONS.length;
+  let score = 0;
+  QUIZ_QUESTIONS.forEach((q, i) => {
+    if (quizState.answers[i] === q.correct) score++;
+  });
+
+  const percent = Math.round((score / total) * 100);
+  const studentId = (document.getElementById('quizStudentId')?.value || '').trim();
+  const fullName = (document.getElementById('quizStudentName')?.value || '').trim();
+  const grade = getQuizGradeLabel(score, dict);
+
+  const attempt = {
+    type: 'quiz',
+    timestamp: new Date().toISOString(),
+    studentId,
+    fullName: fullName || dict.anonymous,
+    score,
+    total,
+    percent,
+    grade,
+    language: currentLang
+  };
+
+  quizState.lastResult = attempt;
+  quizState.mode = 'result';
+
+  try {
+    const existing = JSON.parse(localStorage.getItem(QUIZ_STORAGE_KEY) || '[]');
+    existing.push(attempt);
+    localStorage.setItem(QUIZ_STORAGE_KEY, JSON.stringify(existing));
+  } catch {
+    // ignore storage errors
+  }
+
+  showQuizView('result');
+  renderQuizResult();
+  renderQuizLastScoreBadge();
+
+  const saveStatusEl = document.getElementById('quizSaveStatus');
+  const endpoint = getAppsScriptUrl();
+  if (endpoint) {
+    try {
+      await sendRecordToGoogleSheet(endpoint, attempt);
+      if (saveStatusEl) {
+        saveStatusEl.textContent = dict.savedToSheet;
+        saveStatusEl.className = 'form-status is-success';
+      }
+    } catch {
+      if (saveStatusEl) {
+        saveStatusEl.textContent = dict.savedLocalOnly;
+        saveStatusEl.className = 'form-status is-warn';
+      }
+    }
+  } else if (saveStatusEl) {
+    saveStatusEl.textContent = dict.savedLocalOnly;
+    saveStatusEl.className = 'form-status is-success';
+  }
+}
+
+function getQuizGradeLabel(score, dict) {
+  if (score >= 9) return dict.gradeExcellent;
+  if (score >= 7) return dict.gradeGood;
+  if (score >= 6) return dict.gradePass;
+  return dict.gradeReview;
+}
+
+function renderQuizResult() {
+  const res = quizState.lastResult;
+  if (!res) return;
+  const dict = (TRANSLATIONS[currentLang] || TRANSLATIONS.th).quiz;
+
+  const ringEl = document.getElementById('quizScoreRing');
+  const numEl = document.getElementById('quizScoreNum');
+  const pctEl = document.getElementById('quizScorePct');
+  const badgeEl = document.getElementById('quizGradeBadge');
+  const headEl = document.getElementById('quizResultHeadline');
+  const metaEl = document.getElementById('quizResultStudentMeta');
+  const listEl = document.getElementById('quizReviewList');
+
+  const passed = res.percent >= 60;
+  if (ringEl) {
+    ringEl.classList.toggle('is-pass', passed);
+    ringEl.classList.toggle('is-fail', !passed);
+  }
+  if (numEl) numEl.textContent = `${res.score}/${res.total}`;
+  if (pctEl) pctEl.textContent = `${res.percent}%`;
+  if (badgeEl) badgeEl.textContent = getQuizGradeLabel(res.score, dict);
+  if (headEl) headEl.textContent = passed ? dict.headlinePass : dict.headlineFail;
+  if (metaEl) {
+    metaEl.textContent = res.studentId
+      ? `${res.fullName} (${res.studentId})`
+      : res.fullName;
+  }
+
+  if (listEl) {
+    listEl.innerHTML = '';
+    const letters = ['A', 'B', 'C', 'D'];
+    QUIZ_QUESTIONS.forEach((qObj, i) => {
+      const content = qObj[currentLang] || qObj.th;
+      const userAns = quizState.answers[i];
+      const isCorrect = userAns === qObj.correct;
+
+      const item = document.createElement('div');
+      item.className = `review-item ${isCorrect ? 'is-correct' : 'is-wrong'}`;
+
+      const qEl = document.createElement('div');
+      qEl.className = 'review-q';
+      qEl.textContent = `${isCorrect ? '✓' : '✕'} ${i + 1}. ${content.q}`;
+
+      const yourEl = document.createElement('div');
+      yourEl.className = 'review-ans';
+      yourEl.textContent = `${dict.yourAnswer} ${letters[userAns]}. ${content.options[userAns]}`;
+
+      item.appendChild(qEl);
+      item.appendChild(yourEl);
+
+      if (!isCorrect) {
+        const corrEl = document.createElement('div');
+        corrEl.className = 'review-ans';
+        corrEl.textContent = `${dict.correctAnswer} ${letters[qObj.correct]}. ${content.options[qObj.correct]}`;
+        item.appendChild(corrEl);
+      }
+
+      const expEl = document.createElement('div');
+      expEl.className = 'review-exp';
+      expEl.textContent = `${dict.explanationLabel} ${content.exp}`;
+      item.appendChild(expEl);
+
+      listEl.appendChild(item);
+    });
+  }
+}
+
+function syncQuizLanguage() {
+  renderQuizLastScoreBadge();
+  if (quizState.mode === 'active') {
+    renderQuizQuestion();
+  } else if (quizState.mode === 'result') {
+    renderQuizResult();
   }
 }
